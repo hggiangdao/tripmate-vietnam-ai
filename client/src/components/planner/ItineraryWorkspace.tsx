@@ -21,10 +21,8 @@ import { useLanguage } from "../../context/LanguageContext";
 import {
   exportItineraryToPrint,
   formatVND,
-  getRegionFallbackImage,
   renderMarkdownHtml,
 } from "../../utils/format";
-import { DestinationGalleryCarousel } from "../common/DestinationGalleryCarousel";
 import type { ResolvedDestinationMedia } from "./PackageCompareGrid";
 
 interface ItineraryWorkspaceProps {
@@ -58,7 +56,6 @@ const QUICK_REFINEMENTS_EN = [
 export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
   tripId,
   selectedPackage,
-  destinationMedia,
   aiItineraryMarkdown,
   manualItineraryMarkdown,
   preferManualItinerary,
@@ -135,23 +132,6 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
         style={{ backgroundColor: "#F7F3EC" }}
         className="overflow-hidden rounded-[22px] border border-cream-200 shadow-editorial-lg"
       >
-        {selectedPackage && (
-          <div className="h-48 w-full border-b border-cream-200 sm:h-56">
-            <DestinationGalleryCarousel
-              images={destinationMedia?.images}
-              fallbackSrc={
-                destinationMedia?.fallbackSrc ??
-                getRegionFallbackImage(null, selectedPackage.destination_name)
-              }
-              alt={selectedPackage.destination_name}
-              region={destinationMedia?.region}
-              size="hero"
-              indicatorPosition="bottom-center"
-              priority
-              className="h-full w-full"
-            />
-          </div>
-        )}
         <div className="p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>

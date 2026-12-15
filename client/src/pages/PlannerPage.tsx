@@ -43,6 +43,7 @@ import {
   extractErrorMessage,
   formatVNDShort,
   getRegionFallbackImage,
+  renderMarkdownHtml,
 } from "../utils/format";
 
 const STARTER_PROMPTS_VI = [
@@ -563,15 +564,42 @@ export const PlannerPage: React.FC = () => {
                       msg.role === "user" ? "items-end" : "items-start"
                     }`}
                   >
-                    <div
-                      className={`max-w-[92%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                        msg.role === "user"
-                          ? "rounded-br-sm bg-forest-900 text-cream-50"
-                          : "rounded-bl-sm border border-cream-200 bg-white text-ink-900"
-                      }`}
-                    >
-                      {msg.content}
-                    </div>
+                    {msg.role === "user" ? (
+                      <div className="max-w-[92%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-forest-900 px-3.5 py-2.5 text-sm leading-relaxed text-cream-50">
+                        {msg.content}
+                      </div>
+                    ) : (
+                      <div
+                        className="max-w-[92%] rounded-2xl rounded-bl-sm border border-cream-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink-900 [&_li]:my-0.5 [&_ol]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-forest-950 [&_table]:my-2 [&_table]:w-full [&_table]:text-xs [&_td]:border [&_td]:border-cream-200 [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:border-cream-200 [&_th]:bg-cream-100 [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_ul]:my-1.5 [&_ul]:list-disc [&_ul]:pl-4"
+                        dangerouslySetInnerHTML={{
+                          __html: renderMarkdownHtml(
+                            (() => {
+                              const raw = msg.content || "";
+                              const looksLikeFullItinerary =
+                                raw.length > 550 &&
+                                (raw.includes("## 1.") ||
+                                  raw.includes("## 3.") ||
+                                  raw.includes("| Hạng mục |") ||
+                                  raw.includes("# 🗺️") ||
+                                  raw.includes("## 4."));
+                              if (!looksLikeFullItinerary) return raw;
+                              const intro = raw
+                                .split("\n---")[0]
+                                ?.split("\n# ")[0]
+                                ?.trim();
+                              const shortIntro =
+                                intro && !intro.startsWith("#") && intro.length <= 500
+                                  ? `${intro}\n\n`
+                                  : "";
+                              return `${shortIntro}${t(
+                                "Lịch trình chi tiết và bảng chi phí đã được cập nhật đầy đủ ở khung bên phải →",
+                                "The full updated itinerary and cost breakdown are ready on the right →"
+                              )}`;
+                            })()
+                          ),
+                        }}
+                      />
+                    )}
                   </div>
                 ))
               )}
