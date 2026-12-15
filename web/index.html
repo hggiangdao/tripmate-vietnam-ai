@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripMate Vietnam AI — Multi-Agent Travel Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="page-bg">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="layout">
+        <!-- Sidebar: TripState & Progress -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✈️</div>
+                <div>
+                    <h1>TripMate VN</h1>
+                    <p>Multi-Agent Travel AI</p>
+                </div>
+            </div>
+
+            <button class="new-trip-btn" onclick="resetTrip()">
+                <span>+</span> Tạo chuyến đi mới
+            </button>
+
+            <div class="panel-block">
+                <div class="panel-title">TIẾN TRÌNH MULTI-AGENT</div>
+                <ol class="stepper" id="stageStepper">
+                    <li class="step active" data-step="collecting_info">
+                        <span class="step-dot">1</span>
+                        <div>
+                            <strong>Thu thập nhu cầu</strong>
+                            <small>Agent 1 • Orchestrator</small>
+                        </div>
+                    </li>
+                    <li class="step" data-step="research">
+                        <span class="step-dot">2</span>
+                        <div>
+                            <strong>Lọc điểm & Thời tiết</strong>
+                            <small>Agent 2 • Open-Meteo & OSRM</small>
+                        </div>
+                    </li>
+                    <li class="step" data-step="awaiting_package_choice">
+                        <span class="step-dot">3</span>
+                        <div>
+                            <strong>So sánh 3 phương án</strong>
+                            <small>Agent 3 • Tiết kiệm / Cân bằng / Trải nghiệm</small>
+                        </div>
+                    </li>
+                    <li class="step" data-step="itinerary_ready">
+                        <span class="step-dot">4</span>
+                        <div>
+                            <strong>Lịch trình & Tinh chỉnh</strong>
+                            <small>Agent 4 • Tavily & Human-in-the-loop</small>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="panel-block">
+                <div class="panel-title">HỒ SƠ CHUYẾN ĐI (TRIPSTATE)</div>
+                <div class="state-grid" id="stateSummary">
+                    <div class="state-item">
+                        <span>Điểm đi</span>
+                        <strong id="stOrigin">Chưa rõ</strong>
+                    </div>
+                    <div class="state-item">
+                        <span>Thời lượng</span>
+                        <strong id="stDuration">Chưa rõ</strong>
+                    </div>
+                    <div class="state-item">
+                        <span>Ngân sách</span>
+                        <strong id="stBudget">Chưa rõ</strong>
+                    </div>
+                    <div class="state-item">
+                        <span>Số người</span>
+                        <strong id="stTravelers">2 người</strong>
+                    </div>
+                </div>
+                <div class="state-tags" id="stInterests"></div>
+                <div class="selected-pill hidden" id="stSelectedPkg"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-badge">
+                    <span class="dot-online"></span>
+                    65 điểm đến VN • Open-Meteo • OSRM • Tavily
+                </div>
+                <div class="thread-label" id="threadLabel">Phiên: -</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Workspace -->
+        <main class="workspace">
+            <header class="topbar">
+                <div>
+                    <h2>Trợ lý tư vấn & lập kế hoạch du lịch Việt Nam</h2>
+                    <p>Chưa biết đi đâu? Chỉ cần nói số ngày, ngân sách & gu của bạn — AI sẽ lọc thời tiết, tính khoảng cách và đề xuất 3 gói tối ưu.</p>
+                </div>
+                <div class="topbar-actions">
+                    <button id="exportPdfTopBtn" class="btn-outline hidden" onclick="downloadLatestPDF()">
+                        📄 Tải PDF
+                    </button>
+                </div>
+            </header>
+
+            <section id="chatStream" class="chat-stream">
+                <!-- Welcome block rendered initially -->
+                <div class="welcome-card" id="welcomeCard">
+                    <div class="welcome-badge">🇻🇳 Vietnam Edition • 4 Specialized AI Agents</div>
+                    <h3>Bạn muốn đi đâu cuối tuần này?</h3>
+                    <p>
+                        Kể cả khi bạn <strong>chưa xác định được điểm đến</strong>, hãy thử một kịch bản bên dưới hoặc nhập tự do nhu cầu của bạn.
+                    </p>
+                    <div class="starter-grid">
+                        <button class="starter-btn" onclick="sendQuickPrompt('Mình muốn đi du lịch 3 ngày 2 đêm với bạn gái cuối tuần này, ngân sách khoảng 8 triệu cho 2 đứa. Chưa biết đi đâu, miễn là chill, đồ ăn ngon và di chuyển đừng mệt quá.')">
+                            <strong>🏖️ Chưa biết đi đâu (Case chuẩn)</strong>
+                            <span>3 ngày 2 đêm, 8 triệu / 2 người, thích chill & ăn ngon (AI sẽ hỏi thêm điểm đi)</span>
+                        </button>
+                        <button class="starter-btn" onclick="sendQuickPrompt('Tụi mình đi từ TP.HCM, 3 ngày 2 đêm, 2 người, ngân sách 8 triệu, thích chill và ẩm thực, miễn đừng dính mưa bão.')">
+                            <strong>⚡ Đề xuất ngay 3 gói từ TP.HCM</strong>
+                            <span>Đủ thông tin → Lọc Open-Meteo + OSRM và ra ngay 3 gói Tiết kiệm / Cân bằng / Trải nghiệm</span>
+                        </button>
+                        <button class="starter-btn" onclick="sendQuickPrompt('Nhóm 4 người xuất phát từ Hà Nội, đi 3 ngày 2 đêm, tổng ngân sách 14 triệu, thích núi mát mẻ, thiên nhiên và chụp ảnh đẹp.')">
+                            <strong>⛰️ Nhóm bạn từ Hà Nội</strong>
+                            <span>4 người, 14 triệu, 3N2Đ — lọc điểm miền Bắc (Ninh Bình, Mộc Châu, Sa Pa...)</span>
+                        </button>
+                        <button class="starter-btn" onclick="sendQuickPrompt('Mình muốn đi Đà Lạt 3 ngày 2 đêm từ TP.HCM cho 2 người, ngân sách 7 triệu, thích cà phê chill và đồ ăn ngon.')">
+                            <strong>🌲 Đã chọn sẵn Đà Lạt</strong>
+                            <span>So sánh 3 phân khúc Tiết kiệm / Cân bằng / Trải nghiệm tại chính Đà Lạt</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div id="errorBanner" class="error-banner hidden"></div>
+
+            <footer class="composer-wrap">
+                <div class="quick-edits hidden" id="quickEdits">
+                    <span>Tinh chỉnh nhanh:</span>
+                    <button onclick="sendQuickPrompt('Tối ưu giảm ngân sách xuống thấp hơn khoảng 15% giúp mình nhé.')">💰 Giảm ngân sách ~15%</button>
+                    <button onclick="sendQuickPrompt('Đổi lịch trình nhẹ nhàng hơn, bỏ các hoạt động phải dậy quá sớm, thay bằng quán cà phê chill gần trung tâm.')">☕ Đổi lịch nhẹ nhàng hơn</button>
+                    <button onclick="sendQuickPrompt('Đổi gợi ý lưu trú sang homestay xinh gần trung tâm và thêm quán đặc sản địa phương.')">🏡 Đổi lưu trú & quán ăn</button>
+                </div>
+
+                <div class="composer">
+                    <textarea
+                        id="chatInput"
+                        rows="2"
+                        placeholder="Nhập nhu cầu du lịch của bạn (VD: Đi 3 ngày 2 đêm từ TP.HCM, 8 triệu cho 2 người, thích chill...) — Enter để gửi"
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn" onclick="sendChatMessage()">
+                        <span id="sendLabel">Gửi</span>
+                        <span id="sendSpinner" class="spinner hidden"></span>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Hidden printable container for PDF export -->
+    <div id="pdfExportContainer" class="pdf-hidden-host"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Git & Documentation
+.git
+.gitignore
+docs/
+README.md
+run.bat
+
+# Secrets & Local State
+.env
+data/sessions.db
+
+# Python Environments & Cache
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+__pycache__/
+*.py[cod]
+*.log

@@ -1,0 +1,1693 @@
+[
+  {
+    "id": "dalat",
+    "name": "Đà Lạt",
+    "province": "Lâm Đồng",
+    "region": "Tây Nguyên",
+    "lat": 11.9404,
+    "lng": 108.4583,
+    "tags": ["núi", "chill", "ẩm thực", "cà phê", "lãng mạn", "thiên nhiên", "nghỉ dưỡng", "chụp ảnh", "mát mẻ"],
+    "best_months": [11, 12, 1, 2, 3, 4],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1150000,
+      "experience": 2200000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 6.0, "flight_hours": 1.0, "road_cost_rt": 700000, "flight_cost_rt": 2200000},
+      "hanoi": {"road_hours": 28.0, "flight_hours": 2.0, "road_cost_rt": 1600000, "flight_cost_rt": 3200000},
+      "danang": {"road_hours": 13.0, "flight_hours": 1.2, "road_cost_rt": 900000, "flight_cost_rt": 2400000}
+    },
+    "highlights": ["Hồ Xuân Hương", "Đồi chè Cầu Đất", "Quảng trường Lâm Viên", "Hồ Tuyền Lâm", "Làng Cù Lần", "Thác Datanla"],
+    "signature_foods": ["Lẩu gà lá é", "Bánh căn", "Bánh mì xíu mại", "Bánh tráng nướng", "Kem bơ", "Nướng ngói"],
+    "description": "Thành phố ngàn hoa với khí hậu mát mẻ quanh năm, quán cà phê view rừng thông và ẩm thực đường phố phong phú."
+  },
+  {
+    "id": "muine",
+    "name": "Phan Thiết - Mũi Né",
+    "province": "Bình Thuận",
+    "region": "Nam Trung Bộ",
+    "lat": 10.9332,
+    "lng": 108.2872,
+    "tags": ["biển", "chill", "ẩm thực", "hải sản", "nghỉ dưỡng", "chụp ảnh", "gia đình", "gần"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5],
+    "rainy_months": [8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1100000,
+      "experience": 2300000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 3.0, "flight_hours": null, "road_cost_rt": 450000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 28.0, "flight_hours": null, "road_cost_rt": 1700000, "flight_cost_rt": null},
+      "danang": {"road_hours": 14.0, "flight_hours": null, "road_cost_rt": 950000, "flight_cost_rt": null}
+    },
+    "highlights": ["Đồi Cát Bay", "Bàu Trắng", "Suối Tiên", "Làng chài Mũi Né", "Hải đăng Kê Gà", "Bãi đá Ông Địa"],
+    "signature_foods": ["Bánh căn Phan Thiết", "Gỏi cá mai", "Răng mực nướng", "Lẩu thả", "Hải sản bờ kè"],
+    "description": "Thủ phủ resort ven biển chỉ cách TP.HCM khoảng 3 tiếng chạy cao tốc, nắng đẹp và hải sản tươi ngon giá hợp lý."
+  },
+  {
+    "id": "vungtau",
+    "name": "Vũng Tàu",
+    "province": "Bà Rịa - Vũng Tàu",
+    "region": "Đông Nam Bộ",
+    "lat": 10.3460,
+    "lng": 107.0843,
+    "tags": ["biển", "gần", "ẩm thực", "hải sản", "cuối tuần", "chill", "gia đình", "tiết kiệm"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 1,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 550000,
+      "balanced": 950000,
+      "experience": 1900000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 2.2, "flight_hours": null, "road_cost_rt": 340000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 32.0, "flight_hours": null, "road_cost_rt": 1900000, "flight_cost_rt": null},
+      "danang": {"road_hours": 17.0, "flight_hours": null, "road_cost_rt": 1100000, "flight_cost_rt": null}
+    },
+    "highlights": ["Bãi Sau", "Ngọn Hải Đăng", "Tượng Chúa Kitô", "Mũi Nghinh Phong", "Hồ Tràm", "Đồi Con Heo"],
+    "signature_foods": ["Bánh khọt Gốc Vú Sữa", "Lẩu cá đuối", "Bánh bông lan trứng muối", "Hải sản Xóm Lưới"],
+    "description": "Điểm trốn phố gần TP.HCM nhất, di chuyển nhẹ nhàng chỉ hơn 2 tiếng, hợp đi cuối tuần ngắn và ăn hải sản."
+  },
+  {
+    "id": "phuquoc",
+    "name": "Phú Quốc",
+    "province": "Kiên Giang",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 10.2899,
+    "lng": 103.9840,
+    "tags": ["biển", "đảo", "nghỉ dưỡng", "sang trọng", "lãng mạn", "hải sản", "chill", "hoàng hôn", "gia đình"],
+    "best_months": [11, 12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8, 9, 10],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 850000,
+      "balanced": 1500000,
+      "experience": 3200000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 9.5, "flight_hours": 1.0, "road_cost_rt": 950000, "flight_cost_rt": 2400000},
+      "hanoi": {"road_hours": null, "flight_hours": 2.2, "road_cost_rt": null, "flight_cost_rt": 3800000},
+      "danang": {"road_hours": null, "flight_hours": 1.8, "road_cost_rt": null, "flight_cost_rt": 3200000}
+    },
+    "highlights": ["Bãi Sao", "Cáp treo Hòn Thơm", "Thị trấn Hoàng Hôn", "Grand World", "VinWonders & Safari", "Làng chài Rạch Vẹm"],
+    "signature_foods": ["Bún quậy Kiến Xây", "Gỏi cá trích", "Nhum biển nướng mỡ hành", "Bún kèn", "Ghẹ Hàm Ninh"],
+    "description": "Đảo ngọc nổi tiếng với biển xanh cát trắng, hoàng hôn đẹp bậc nhất Việt Nam và hệ thống resort đẳng cấp."
+  },
+  {
+    "id": "nhatrang",
+    "name": "Nha Trang",
+    "province": "Khánh Hòa",
+    "region": "Nam Trung Bộ",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "tags": ["biển", "đảo", "ẩm thực", "hải sản", "vui chơi", "gia đình", "nghỉ dưỡng", "sôi động"],
+    "best_months": [1, 2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1200000,
+      "experience": 2500000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 5.5, "flight_hours": 1.1, "road_cost_rt": 650000, "flight_cost_rt": 2100000},
+      "hanoi": {"road_hours": 24.0, "flight_hours": 1.9, "road_cost_rt": 1500000, "flight_cost_rt": 3100000},
+      "danang": {"road_hours": 9.5, "flight_hours": 1.0, "road_cost_rt": 700000, "flight_cost_rt": 2000000}
+    },
+    "highlights": ["VinWonders Nha Trang", "Tour 3 đảo Hòn Mun - Hòn Tằm", "Tháp Bà Ponagar", "Viện Hải dương học", "Tắm bùn I-Resort"],
+    "signature_foods": ["Bún chả cá", "Nem nướng Ninh Hòa", "Bánh căn mực", "Bò nướng Lạc Cảnh", "Yến sào"],
+    "description": "Thành phố biển sôi động với vịnh đảo đẹp, dịch vụ đa dạng từ bình dân đến 5 sao và cao tốc nối thẳng TP.HCM."
+  },
+  {
+    "id": "danang",
+    "name": "Đà Nẵng",
+    "province": "Đà Nẵng",
+    "region": "Miền Trung",
+    "lat": 16.0544,
+    "lng": 108.2022,
+    "tags": ["biển", "thành phố", "ẩm thực", "gia đình", "vui chơi", "nghỉ dưỡng", "hiện đại", "chụp ảnh"],
+    "best_months": [2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11, 12],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1150000,
+      "experience": 2400000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 16.0, "flight_hours": 1.3, "road_cost_rt": 1100000, "flight_cost_rt": 2300000},
+      "hanoi": {"road_hours": 14.0, "flight_hours": 1.3, "road_cost_rt": 1000000, "flight_cost_rt": 2300000},
+      "danang": {"road_hours": 0.2, "flight_hours": null, "road_cost_rt": 100000, "flight_cost_rt": null}
+    },
+    "highlights": ["Bãi biển Mỹ Khê", "Bà Nà Hills - Cầu Vàng", "Bán đảo Sơn Trà", "Ngũ Hành Sơn", "Cầu Rồng phun lửa"],
+    "signature_foods": ["Mì Quảng", "Bánh tráng cuốn thịt heo", "Bún chả cá Đà Nẵng", "Bánh xèo nem lụi", "Hải sản ven biển"],
+    "description": "Thành phố đáng sống với bãi biển Mỹ Khê quyến rũ, ẩm thực miền Trung trứ danh và dễ kết hợp Hội An - Huế."
+  },
+  {
+    "id": "hoian",
+    "name": "Hội An",
+    "province": "Quảng Nam",
+    "region": "Miền Trung",
+    "lat": 15.8801,
+    "lng": 108.3380,
+    "tags": ["văn hóa", "lịch sử", "chill", "ẩm thực", "lãng mạn", "chụp ảnh", "biển", "cà phê"],
+    "best_months": [2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1100000,
+      "experience": 2300000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 16.5, "flight_hours": 1.8, "road_cost_rt": 1150000, "flight_cost_rt": 2500000},
+      "hanoi": {"road_hours": 14.5, "flight_hours": 1.8, "road_cost_rt": 1050000, "flight_cost_rt": 2500000},
+      "danang": {"road_hours": 0.7, "flight_hours": null, "road_cost_rt": 250000, "flight_cost_rt": null}
+    },
+    "highlights": ["Phố cổ Hội An", "Chùa Cầu", "Rừng dừa Bảy Mẫu", "Biển An Bàng", "Thả đèn hoa đăng sông Hoài", "Cù Lao Chàm"],
+    "signature_foods": ["Cao lầu", "Cơm gà Bà Buội", "Bánh mì Phượng", "Hoành thánh chiên", "Nước Mót"],
+    "description": "Đô thị cổ di sản thế giới rực rỡ đèn lồng, nhịp sống chậm rãi, đồ ăn ngon và chỉ cách sân bay Đà Nẵng 45 phút."
+  },
+  {
+    "id": "hue",
+    "name": "Huế",
+    "province": "Thừa Thiên Huế",
+    "region": "Miền Trung",
+    "lat": 16.4637,
+    "lng": 107.5909,
+    "tags": ["văn hóa", "lịch sử", "ẩm thực", "chill", "cà phê", "tiết kiệm", "chụp ảnh"],
+    "best_months": [1, 2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 950000,
+      "experience": 2000000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 18.0, "flight_hours": 1.4, "road_cost_rt": 1200000, "flight_cost_rt": 2400000},
+      "hanoi": {"road_hours": 12.5, "flight_hours": 1.2, "road_cost_rt": 900000, "flight_cost_rt": 2200000},
+      "danang": {"road_hours": 2.2, "flight_hours": null, "road_cost_rt": 300000, "flight_cost_rt": null}
+    },
+    "highlights": ["Đại Nội Huế", "Lăng Khải Định", "Lăng Tự Đức", "Chùa Thiên Mụ", "Đồi Vọng Cảnh", "Phá Tam Giang"],
+    "signature_foods": ["Bún bò Huế", "Cơm hến", "Bánh bèo nậm lọc", "Chè Huế", "Cà phê muối"],
+    "description": "Cố đô trầm mặc với hệ thống lăng tẩm di sản, chi phí ăn ở cực dễ chịu và nền ẩm thực cung đình lẫn bình dân xuất sắc."
+  },
+  {
+    "id": "quynhon",
+    "name": "Quy Nhơn",
+    "province": "Bình Định",
+    "region": "Nam Trung Bộ",
+    "lat": 13.7830,
+    "lng": 109.2197,
+    "tags": ["biển", "hoang sơ", "ẩm thực", "hải sản", "chill", "chụp ảnh", "tiết kiệm"],
+    "best_months": [2, 3, 4, 5, 6, 7, 8, 9],
+    "rainy_months": [10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 580000,
+      "balanced": 1050000,
+      "experience": 2100000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 11.5, "flight_hours": 1.1, "road_cost_rt": 850000, "flight_cost_rt": 2200000},
+      "hanoi": {"road_hours": 20.0, "flight_hours": 1.6, "road_cost_rt": 1350000, "flight_cost_rt": 2800000},
+      "danang": {"road_hours": 6.0, "flight_hours": null, "road_cost_rt": 550000, "flight_cost_rt": null}
+    },
+    "highlights": ["Kỳ Co - Eo Gió", "Hòn Khô", "Tháp Đôi", "Ghềnh Ráng Tiên Sa", "Làng chài Nhơn Lý", "Cù Lao Xanh"],
+    "signature_foods": ["Bánh xèo tôm nhảy", "Bún cá Quy Nhơn", "Bánh hỏi lòng heo", "Hải sản Nhơn Lý"],
+    "description": "Thành phố biển yên bình chưa quá xô bồ, nước biển Kỳ Co trong vắt và giá cả ăn uống vô cùng mềm."
+  },
+  {
+    "id": "phuyen",
+    "name": "Phú Yên (Tuy Hòa)",
+    "province": "Phú Yên",
+    "region": "Nam Trung Bộ",
+    "lat": 13.0955,
+    "lng": 109.3209,
+    "tags": ["biển", "hoang sơ", "thiên nhiên", "chill", "ẩm thực", "hải sản", "tiết kiệm", "chụp ảnh"],
+    "best_months": [1, 2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 550000,
+      "balanced": 980000,
+      "experience": 1950000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 9.5, "flight_hours": 1.1, "road_cost_rt": 750000, "flight_cost_rt": 2200000},
+      "hanoi": {"road_hours": 22.0, "flight_hours": 1.7, "road_cost_rt": 1450000, "flight_cost_rt": 2900000},
+      "danang": {"road_hours": 7.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null}
+    },
+    "highlights": ["Gành Đá Đĩa", "Bãi Xép", "Mũi Điện (Hải đăng Đại Lãnh)", "Tháp Nghinh Phong", "Vịnh Vũng Rô", "Hòn Yến"],
+    "signature_foods": ["Mắt cá ngừ đại dương", "Bánh canh hẹ", "Cơm gà Tuy Hòa", "Sò huyết đầm Ô Loan"],
+    "description": "Xứ hoa vàng trên cỏ xanh với những ghềnh đá bazan kỳ vĩ, biển hoang sơ và đặc sản cá ngừ đại dương."
+  },
+  {
+    "id": "condao",
+    "name": "Côn Đảo",
+    "province": "Bà Rịa - Vũng Tàu",
+    "region": "Đông Nam Bộ",
+    "lat": 8.6830,
+    "lng": 106.6060,
+    "tags": ["biển", "đảo", "hoang sơ", "tâm linh", "lịch sử", "nghỉ dưỡng", "chill", "thiên nhiên"],
+    "best_months": [3, 4, 5, 6, 7, 8, 9],
+    "rainy_months": [10, 11, 12, 1],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 850000,
+      "balanced": 1500000,
+      "experience": 3400000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 8.0, "flight_hours": 1.0, "road_cost_rt": 1300000, "flight_cost_rt": 3600000},
+      "hanoi": {"road_hours": null, "flight_hours": 2.4, "road_cost_rt": null, "flight_cost_rt": 5200000},
+      "danang": {"road_hours": null, "flight_hours": 2.5, "road_cost_rt": null, "flight_cost_rt": 4800000}
+    },
+    "highlights": ["Bãi Đầm Trầu", "Nghĩa trang Hàng Dương", "Nhà tù Côn Đảo", "Hòn Bảy Cạnh", "Mũi Cá Mập", "Vườn Quốc gia Côn Đảo"],
+    "signature_foods": ["Ốc vú nàng", "Cua mặt trăng", "Mứt hạt bàng", "Gỏi cá mập", "Bún riêu cua Hai Khiêm"],
+    "description": "Quần đảo linh thiêng với biển cực kỳ trong sạch, rừng nguyên sinh sát biển và không gian thanh tịnh."
+  },
+  {
+    "id": "cantho",
+    "name": "Cần Thơ",
+    "province": "Cần Thơ",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 10.0452,
+    "lng": 105.7469,
+    "tags": ["sông nước", "ẩm thực", "văn hóa", "gần", "chill", "tiết kiệm", "gia đình"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5, 6],
+    "rainy_months": [8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 500000,
+      "balanced": 900000,
+      "experience": 1800000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 3.2, "flight_hours": null, "road_cost_rt": 360000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 33.0, "flight_hours": 2.2, "road_cost_rt": 1900000, "flight_cost_rt": 3300000},
+      "danang": {"road_hours": 19.0, "flight_hours": 1.6, "road_cost_rt": 1250000, "flight_cost_rt": 2700000}
+    },
+    "highlights": ["Chợ nổi Cái Răng", "Bến Ninh Kiều", "Nhà cổ Bình Thủy", "Cồn Sơn", "Vườn trái cây Phong Điền", "Thiền viện Trúc Lâm Phương Nam"],
+    "signature_foods": ["Lẩu mắm", "Bánh xèo củ hủ dừa", "Vịt nấu chao", "Bánh cống", "Nem nướng Cái Răng"],
+    "description": "Thủ phủ miền Tây với trải nghiệm chợ nổi sáng sớm, vườn cây trĩu quả và ẩm thực miệt vườn đậm đà."
+  },
+  {
+    "id": "baoloc",
+    "name": "Bảo Lộc",
+    "province": "Lâm Đồng",
+    "region": "Tây Nguyên",
+    "lat": 11.5480,
+    "lng": 107.8077,
+    "tags": ["núi", "chill", "cà phê", "thiên nhiên", "hoang sơ", "gần", "tiết kiệm", "mát mẻ"],
+    "best_months": [11, 12, 1, 2, 3, 4],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 920000,
+      "experience": 1750000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 4.2, "flight_hours": null, "road_cost_rt": 480000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 29.0, "flight_hours": null, "road_cost_rt": 1700000, "flight_cost_rt": null},
+      "danang": {"road_hours": 14.5, "flight_hours": null, "road_cost_rt": 950000, "flight_cost_rt": null}
+    },
+    "highlights": ["Thác Đamb'ri", "Chùa Linh Quy Pháp Ấn", "Đồi chè Tâm Châu", "Hồ Đồng Nai", "Tu viện Bát Nhã", "Đỉnh Đại Bình"],
+    "signature_foods": ["Phở khô Bảo Lộc", "Bánh mì muối ớt", "Xắp xắp", "Cơm niêu", "Trà B'Lao"],
+    "description": "Phiên bản yên tĩnh và gần TP.HCM hơn của Đà Lạt (~4 tiếng), cực hợp đi săn mây, uống trà và nghỉ ngơi không đông đúc."
+  },
+  {
+    "id": "buonmathuot",
+    "name": "Buôn Ma Thuột",
+    "province": "Đắk Lắk",
+    "region": "Tây Nguyên",
+    "lat": 12.6667,
+    "lng": 108.0500,
+    "tags": ["núi", "cà phê", "văn hóa", "thiên nhiên", "ẩm thực", "khám phá", "tiết kiệm"],
+    "best_months": [11, 12, 1, 2, 3, 4],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 550000,
+      "balanced": 980000,
+      "experience": 1850000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 7.5, "flight_hours": 1.0, "road_cost_rt": 650000, "flight_cost_rt": 2100000},
+      "hanoi": {"road_hours": 24.0, "flight_hours": 1.8, "road_cost_rt": 1500000, "flight_cost_rt": 3000000},
+      "danang": {"road_hours": 10.5, "flight_hours": 1.0, "road_cost_rt": 800000, "flight_cost_rt": 2100000}
+    },
+    "highlights": ["Bảo tàng Thế giới Cà phê", "Thác Dray Nur - Dray Sáp", "Buôn Đôn", "Hồ Lắk", "Đá Voi Mẹ"],
+    "signature_foods": ["Bún đỏ", "Gà nướng cơm lam", "Bánh ướt thịt nướng", "Bò nhúng me", "Cà phê đặc sản"],
+    "description": "Thủ phủ cà phê Tây Nguyên với thác nước hùng vĩ, văn hóa cồng chiêng đặc sắc và chi phí rất tiết kiệm."
+  },
+  {
+    "id": "tayninh",
+    "name": "Tây Ninh",
+    "province": "Tây Ninh",
+    "region": "Đông Nam Bộ",
+    "lat": 11.3352,
+    "lng": 106.1099,
+    "tags": ["núi", "tâm linh", "gần", "ẩm thực", "cuối tuần", "tiết kiệm", "chụp ảnh"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 1,
+    "recommended_days": [1, 2],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 850000,
+      "experience": 1600000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 2.3, "flight_hours": null, "road_cost_rt": 300000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 32.0, "flight_hours": null, "road_cost_rt": 1900000, "flight_cost_rt": null},
+      "danang": {"road_hours": 17.5, "flight_hours": null, "road_cost_rt": 1150000, "flight_cost_rt": null}
+    },
+    "highlights": ["Núi Bà Đen (cáp treo Sun World)", "Tòa Thánh Cao Đài", "Hồ Dầu Tiếng", "Ma Thiên Lãnh", "Tháp cổ Bình Thạnh"],
+    "signature_foods": ["Bánh canh Trảng Bàng", "Bò tơ Tây Ninh", "Bánh tráng phơi sương", "Ốc xu núi Bà"],
+    "description": "Nóc nhà Nam Bộ với tuyến cáp treo săn mây Núi Bà Đen và đặc sản bò tơ, bánh tráng Trảng Bàng cách TP.HCM chỉ 2 tiếng."
+  },
+  {
+    "id": "chaudoc",
+    "name": "Châu Đốc - An Giang",
+    "province": "An Giang",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 10.7000,
+    "lng": 105.1167,
+    "tags": ["sông nước", "tâm linh", "thiên nhiên", "ẩm thực", "văn hóa", "tiết kiệm", "khám phá"],
+    "best_months": [9, 10, 11, 12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 880000,
+      "experience": 1700000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 5.5, "flight_hours": null, "road_cost_rt": 440000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 35.0, "flight_hours": null, "road_cost_rt": 2000000, "flight_cost_rt": null},
+      "danang": {"road_hours": 21.0, "flight_hours": null, "road_cost_rt": 1350000, "flight_cost_rt": null}
+    },
+    "highlights": ["Rừng tràm Trà Sư", "Miếu Bà Chúa Xứ Núi Sam", "Hồ Tà Pạ", "Núi Cấm", "Làng Chăm Châu Giang"],
+    "signature_foods": ["Bún cá Châu Đốc", "Bò bảy món Núi Sam", "Lẩu mắm", "Thốt nốt tươi", "Gà đốt Ô Thum"],
+    "description": "Vùng Thất Sơn kỳ thú với rừng tràm Trà Sư xanh ngát, văn hóa giao thoa Việt - Chăm - Khmer và ẩm thực cực rẻ."
+  },
+  {
+    "id": "hanoi",
+    "name": "Hà Nội",
+    "province": "Hà Nội",
+    "region": "Miền Bắc",
+    "lat": 21.0285,
+    "lng": 105.8542,
+    "tags": ["thành phố", "văn hóa", "lịch sử", "ẩm thực", "cà phê", "chụp ảnh", "chill"],
+    "best_months": [9, 10, 11, 12, 2, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1200000,
+      "experience": 2500000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 30.0, "flight_hours": 2.1, "road_cost_rt": 1800000, "flight_cost_rt": 3200000},
+      "hanoi": {"road_hours": 0.2, "flight_hours": null, "road_cost_rt": 100000, "flight_cost_rt": null},
+      "danang": {"road_hours": 14.0, "flight_hours": 1.3, "road_cost_rt": 1000000, "flight_cost_rt": 2300000}
+    },
+    "highlights": ["Hồ Hoàn Kiếm & Phố cổ", "Văn Miếu Quốc Tử Giám", "Lăng Bác", "Hồ Tây", "Nhà tù Hỏa Lò", "Phố cà phê đường tàu"],
+    "signature_foods": ["Phở bò", "Bún chả", "Chả cá Lã Vọng", "Cà phê trứng", "Bún thang", "Xôi xéo"],
+    "description": "Thủ đô nghìn năm văn hiến với phố cổ rêu phong, thiên đường ẩm thực đường phố và mùa thu se lạnh tuyệt đẹp."
+  },
+  {
+    "id": "ninhbinh",
+    "name": "Ninh Bình",
+    "province": "Ninh Bình",
+    "region": "Miền Bắc",
+    "lat": 20.2506,
+    "lng": 105.9745,
+    "tags": ["thiên nhiên", "núi", "chill", "văn hóa", "chụp ảnh", "gần", "nghỉ dưỡng", "gia đình"],
+    "best_months": [2, 3, 4, 5, 6, 9, 10, 11],
+    "rainy_months": [7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1100000,
+      "experience": 2300000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 28.0, "flight_hours": 3.5, "road_cost_rt": 1750000, "flight_cost_rt": 3500000},
+      "hanoi": {"road_hours": 1.8, "flight_hours": null, "road_cost_rt": 320000, "flight_cost_rt": null},
+      "danang": {"road_hours": 12.0, "flight_hours": 3.0, "road_cost_rt": 900000, "flight_cost_rt": 2600000}
+    },
+    "highlights": ["Quần thể Tràng An", "Tam Cốc - Bích Động", "Hang Múa", "Chùa Bái Đính", "Cố đô Hoa Lư", "Đầm Vân Long"],
+    "signature_foods": ["Thịt dê núi Ninh Bình", "Cơm cháy", "Miến lươn", "Gỏi cá nhệch", "Ốc núi"],
+    "description": "Hạ Long trên cạn cách Hà Nội chưa đầy 2 tiếng, cảnh sông núi kỳ vĩ và nhiều resort sinh thái siêu đẹp."
+  },
+  {
+    "id": "halong",
+    "name": "Hạ Long",
+    "province": "Quảng Ninh",
+    "region": "Miền Bắc",
+    "lat": 20.9101,
+    "lng": 107.1839,
+    "tags": ["biển", "vịnh", "nghỉ dưỡng", "sang trọng", "gia đình", "chụp ảnh", "hải sản", "gần"],
+    "best_months": [3, 4, 5, 9, 10, 11],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 750000,
+      "balanced": 1450000,
+      "experience": 3500000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 32.0, "flight_hours": 3.2, "road_cost_rt": 1900000, "flight_cost_rt": 3500000},
+      "hanoi": {"road_hours": 2.5, "flight_hours": null, "road_cost_rt": 440000, "flight_cost_rt": null},
+      "danang": {"road_hours": 16.0, "flight_hours": 2.5, "road_cost_rt": 1100000, "flight_cost_rt": 2700000}
+    },
+    "highlights": ["Du thuyền Vịnh Hạ Long", "Hang Sửng Sốt", "Đảo Ti Tốp", "Sun World Hạ Long", "Bảo tàng Quảng Ninh"],
+    "signature_foods": ["Chả mực giã tay", "Sá sùng", "Sam biển", "Bún bề bề", "Sữa chua trân châu Hạ Long"],
+    "description": "Kỳ quan thiên nhiên thế giới với trải nghiệm ngủ đêm trên du thuyền giữa hàng nghìn đảo đá vôi."
+  },
+  {
+    "id": "sapa",
+    "name": "Sa Pa",
+    "province": "Lào Cai",
+    "region": "Tây Bắc",
+    "lat": 22.3364,
+    "lng": 103.8438,
+    "tags": ["núi", "mát mẻ", "thiên nhiên", "chill", "văn hóa", "lãng mạn", "chụp ảnh", "khám phá"],
+    "best_months": [3, 4, 5, 9, 10, 11, 12],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1200000,
+      "experience": 2600000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 7.5, "road_cost_rt": null, "flight_cost_rt": 3900000},
+      "hanoi": {"road_hours": 5.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null},
+      "danang": {"road_hours": 19.5, "flight_hours": 6.5, "road_cost_rt": 1400000, "flight_cost_rt": 3000000}
+    },
+    "highlights": ["Đỉnh Fansipan", "Bản Cát Cát", "Thung lũng Mường Hoa", "Đèo Ô Quy Hồ", "Bản Tả Van", "Nhà thờ Đá"],
+    "signature_foods": ["Lẩu cá hồi - cá tầm", "Thắng cố", "Lợn cắp nách", "Đồ nướng Sa Pa", "Cơm lam"],
+    "description": "Thị trấn sương mù Tây Bắc với ruộng bậc thang ngoạn mục, cáp treo Fansipan và không khí se lạnh cực thích."
+  },
+  {
+    "id": "hagiang",
+    "name": "Hà Giang",
+    "province": "Hà Giang",
+    "region": "Đông Bắc",
+    "lat": 22.8233,
+    "lng": 104.9836,
+    "tags": ["núi", "khám phá", "phượt", "thiên nhiên", "văn hóa", "hoang sơ", "chụp ảnh"],
+    "best_months": [9, 10, 11, 12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1150000,
+      "experience": 2100000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 8.5, "road_cost_rt": null, "flight_cost_rt": 4000000},
+      "hanoi": {"road_hours": 6.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null},
+      "danang": {"road_hours": 20.5, "flight_hours": 7.5, "road_cost_rt": 1500000, "flight_cost_rt": 3100000}
+    },
+    "highlights": ["Đèo Mã Pí Lèng", "Sông Nho Quế", "Cột cờ Lũng Cú", "Phố cổ Đồng Văn", "Dinh thự Vua Mèo", "Làng Lô Lô Chải"],
+    "signature_foods": ["Bánh cuốn trứng Đồng Văn", "Cháo ấu tẩu", "Thắng dền", "Lẩu gà đen", "Bánh tam giác mạch"],
+    "description": "Cao nguyên đá hùng vĩ nhất Việt Nam với cung đường Hà Giang Loop huyền thoại và mùa hoa tam giác mạch."
+  },
+  {
+    "id": "mocchau",
+    "name": "Mộc Châu",
+    "province": "Sơn La",
+    "region": "Tây Bắc",
+    "lat": 20.8481,
+    "lng": 104.6442,
+    "tags": ["núi", "chill", "thiên nhiên", "mát mẻ", "gần", "chụp ảnh", "tiết kiệm", "gia đình"],
+    "best_months": [10, 11, 12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 550000,
+      "balanced": 980000,
+      "experience": 1850000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 6.5, "road_cost_rt": null, "flight_cost_rt": 3700000},
+      "hanoi": {"road_hours": 4.2, "flight_hours": null, "road_cost_rt": 500000, "flight_cost_rt": null},
+      "danang": {"road_hours": 18.0, "flight_hours": 5.5, "road_cost_rt": 1350000, "flight_cost_rt": 2800000}
+    },
+    "highlights": ["Đồi chè Trái Tim", "Thác Dải Yếm", "Cầu kính Bạch Long", "Rừng thông Bản Áng", "Thung lũng mận Nà Ka"],
+    "signature_foods": ["Bê chao", "Cá suối nướng", "Nậm pịa", "Sữa tươi Mộc Châu", "Cải mèo"],
+    "description": "Cao nguyên xanh mướt chỉ cách Hà Nội 4 tiếng, rực rỡ mùa hoa cải trắng, hoa mận và khí hậu dễ chịu."
+  },
+  {
+    "id": "catba",
+    "name": "Đảo Cát Bà",
+    "province": "Hải Phòng",
+    "region": "Miền Bắc",
+    "lat": 20.7278,
+    "lng": 107.0482,
+    "tags": ["biển", "đảo", "thiên nhiên", "khám phá", "hải sản", "chill", "gần"],
+    "best_months": [4, 5, 6, 7, 8, 9, 10],
+    "rainy_months": [7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1150000,
+      "experience": 2400000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 4.0, "road_cost_rt": null, "flight_cost_rt": 3400000},
+      "hanoi": {"road_hours": 3.2, "flight_hours": null, "road_cost_rt": 560000, "flight_cost_rt": null},
+      "danang": {"road_hours": 16.5, "flight_hours": 3.0, "road_cost_rt": 1150000, "flight_cost_rt": 2600000}
+    },
+    "highlights": ["Vịnh Lan Hạ", "Bãi tắm Cát Cò", "Vườn Quốc gia Cát Bà", "Làng chài Cái Bèo", "Chèo kayak Hang Sáng Tối"],
+    "signature_foods": ["Tu hài nướng", "Sam 7 món", "Bún tôm Cát Bà", "Bề bề rang muối"],
+    "description": "Hòn đảo xanh với Vịnh Lan Hạ đẹp hoang sơ hơn Hạ Long, kết hợp cả trekking rừng quốc gia lẫn chèo kayak."
+  },
+  {
+    "id": "maichau",
+    "name": "Mai Châu - Pù Luông",
+    "province": "Hòa Bình / Thanh Hóa",
+    "region": "Tây Bắc",
+    "lat": 20.6634,
+    "lng": 105.0836,
+    "tags": ["núi", "chill", "nghỉ dưỡng", "thiên nhiên", "văn hóa", "gần", "yên bình"],
+    "best_months": [3, 4, 5, 9, 10, 11],
+    "rainy_months": [7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 1050000,
+      "experience": 2200000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 6.0, "road_cost_rt": null, "flight_cost_rt": 3600000},
+      "hanoi": {"road_hours": 3.3, "flight_hours": null, "road_cost_rt": 420000, "flight_cost_rt": null},
+      "danang": {"road_hours": 15.0, "flight_hours": 5.0, "road_cost_rt": 1100000, "flight_cost_rt": 2700000}
+    },
+    "highlights": ["Bản Lác", "Đèo Thung Khe", "Ruộng bậc thang Pù Luông", "Thác Hiêu", "Đạp xe xuyên bản"],
+    "signature_foods": ["Cơm lam", "Gà đồi nướng mắc khén", "Vịt Cổ Lũng", "Xôi ngũ sắc", "Rượu cần"],
+    "description": "Thung lũng lúa xanh yên bình với các ecolodge có hồ bơi vô cực nhìn ra ruộng bậc thang, cực hợp nghỉ dưỡng chill."
+  },
+  {
+    "id": "phongnha",
+    "name": "Phong Nha - Quảng Bình",
+    "province": "Quảng Bình",
+    "region": "Bắc Trung Bộ",
+    "lat": 17.5906,
+    "lng": 106.2833,
+    "tags": ["thiên nhiên", "khám phá", "hang động", "mạo hiểm", "hoang sơ", "chill"],
+    "best_months": [3, 4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1150000,
+      "experience": 2400000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 21.0, "flight_hours": 1.6, "road_cost_rt": 1400000, "flight_cost_rt": 2700000},
+      "hanoi": {"road_hours": 9.0, "flight_hours": 1.1, "road_cost_rt": 700000, "flight_cost_rt": 2200000},
+      "danang": {"road_hours": 5.5, "flight_hours": null, "road_cost_rt": 500000, "flight_cost_rt": null}
+    },
+    "highlights": ["Động Phong Nha", "Động Thiên Đường", "Sông Chày - Hang Tối (Zipline)", "Suối Nước Moọc", "Biển Nhật Lệ"],
+    "signature_foods": ["Cháo canh Quảng Bình", "Bánh bột lọc", "Gà nướng chấm muối cheo", "Đẻn biển"],
+    "description": "Vương quốc hang động của thế giới với sông ngầm xanh ngọc bích, zipline và suối rừng cực kỳ đã."
+  },
+  {
+    "id": "lyson",
+    "name": "Đảo Lý Sơn",
+    "province": "Quảng Ngãi",
+    "region": "Nam Trung Bộ",
+    "lat": 15.3770,
+    "lng": 109.1200,
+    "tags": ["biển", "đảo", "hoang sơ", "khám phá", "hải sản", "chụp ảnh", "tiết kiệm"],
+    "best_months": [4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 550000,
+      "balanced": 950000,
+      "experience": 1750000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 15.5, "flight_hours": 2.5, "road_cost_rt": 1150000, "flight_cost_rt": 2800000},
+      "hanoi": {"road_hours": 17.5, "flight_hours": 2.5, "road_cost_rt": 1250000, "flight_cost_rt": 2900000},
+      "danang": {"road_hours": 3.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null}
+    },
+    "highlights": ["Cổng Tò Vò", "Đỉnh Thới Lới", "Đảo Bé (An Bình)", "Hang Câu", "Chùa Hang"],
+    "signature_foods": ["Gỏi tỏi Lý Sơn", "Cua huỳnh đế", "Ốc xà cừ", "Chả cá Lý Sơn", "Rong biển trộn"],
+    "description": "Đảo núi lửa độc đáo với miệng núi lửa Thới Lới, làn nước trong xanh Đảo Bé và đặc sản tỏi cô đơn."
+  },
+  {
+    "id": "hcm",
+    "name": "TP. Hồ Chí Minh",
+    "province": "TP. Hồ Chí Minh",
+    "region": "Đông Nam Bộ",
+    "lat": 10.7769,
+    "lng": 106.7009,
+    "tags": ["thành phố", "ẩm thực", "vui chơi", "hiện đại", "cà phê", "mua sắm", "sôi động"],
+    "best_months": [12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 680000,
+      "balanced": 1250000,
+      "experience": 2700000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 0.2, "flight_hours": null, "road_cost_rt": 100000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 30.0, "flight_hours": 2.1, "road_cost_rt": 1800000, "flight_cost_rt": 3200000},
+      "danang": {"road_hours": 16.0, "flight_hours": 1.3, "road_cost_rt": 1100000, "flight_cost_rt": 2300000}
+    },
+    "highlights": ["Dinh Độc Lập", "Nhà thờ Đức Bà & Bưu điện", "Chợ Bến Thành", "Landmark 81", "Phố đi bộ Nguyễn Huệ", "Địa đạo Củ Chi"],
+    "signature_foods": ["Cơm tấm", "Hủ tiếu Nam Vang", "Bánh mì Sài Gòn", "Bánh xèo", "Ốc đêm"],
+    "description": "Đô thị năng động bậc nhất cả nước với nhịp sống về đêm sôi động, quán cà phê sáng tạo và ẩm thực đa vùng miền."
+  },
+  {
+    "id": "camau",
+    "name": "Cà Mau",
+    "province": "Cà Mau",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 9.1769,
+    "lng": 105.1524,
+    "tags": ["sông nước", "khám phá", "ẩm thực", "hải sản", "thiên nhiên", "hoang sơ", "tiết kiệm"],
+    "best_months": [12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 920000,
+      "experience": 1750000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 6.8, "flight_hours": 1.0, "road_cost_rt": 500000, "flight_cost_rt": 2400000},
+      "hanoi": {"road_hours": 36.0, "flight_hours": 3.5, "road_cost_rt": 2100000, "flight_cost_rt": 4200000},
+      "danang": {"road_hours": 22.0, "flight_hours": 3.0, "road_cost_rt": 1400000, "flight_cost_rt": 3500000}
+    },
+    "highlights": ["Đất Mũi Cà Mau (Cột mốc tọa độ GPS 0001)", "Rừng U Minh Hạ", "Hòn Đá Bạc", "Chợ nổi Cà Mau", "Đầm Thị Tường"],
+    "signature_foods": ["Cua Cà Mau", "Lẩu mắm U Minh", "Ba khía Rạch Gốc", "Cá thòi lòi nướng muối ớt", "Chuột đồng chiên"],
+    "description": "Cực Nam Tổ quốc với hệ sinh thái rừng ngập mặn độc đáo và đặc sản cua Cà Mau nổi tiếng cả nước."
+  },
+  {
+    "id": "bentre",
+    "name": "Bến Tre",
+    "province": "Bến Tre",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 10.2433,
+    "lng": 106.3758,
+    "tags": ["nghỉ dưỡng", "sông nước", "chill", "yên bình", "thiên nhiên", "ẩm thực", "gần", "gia đình", "chữa lành"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5, 6],
+    "rainy_months": [8, 9, 10],
+    "min_days": 1,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 1050000,
+      "experience": 2200000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 1.9, "flight_hours": null, "road_cost_rt": 280000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 32.0, "flight_hours": 4.2, "road_cost_rt": 1900000, "flight_cost_rt": 3500000},
+      "danang": {"road_hours": 18.0, "flight_hours": 3.5, "road_cost_rt": 1200000, "flight_cost_rt": 2700000}
+    },
+    "highlights": ["Ben Tre Riverside Resort & Sông Hàm Luông", "Eco-resort Mango Home / Mekong Home (Giồng Trôm)", "Cồn Phụng & rạch dừa nước", "Vườn cây ăn trái Chợ Lách", "Sân chim Vàm Hồ", "Forever Green Resort"],
+    "signature_foods": ["Cơm dừa Bến Tre", "Bánh xèo ốc gạo Chợ Lách", "Cá lóc nướng trui", "Canh chua cá linh bông điên điển", "Kẹo dừa & bánh phồng sữa"],
+    "description": "Xứ dừa nổi tiếng với mô hình nghỉ dưỡng sinh thái eco-resort ven sông yên bình, chỉ cách TP.HCM khoảng 2 tiếng đi xe."
+  },
+  {
+    "id": "hotram",
+    "name": "Hồ Tràm - Bình Châu",
+    "province": "Bà Rịa - Vũng Tàu",
+    "region": "Đông Nam Bộ",
+    "lat": 10.4680,
+    "lng": 107.4410,
+    "tags": ["biển", "nghỉ dưỡng", "sang trọng", "chill", "gần", "gia đình", "lãng mạn", "chữa lành"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 750000,
+      "balanced": 1550000,
+      "experience": 3600000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 2.4, "flight_hours": null, "road_cost_rt": 380000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 32.0, "flight_hours": 4.5, "road_cost_rt": 1900000, "flight_cost_rt": 3600000},
+      "danang": {"road_hours": 17.0, "flight_hours": 3.8, "road_cost_rt": 1150000, "flight_cost_rt": 2800000}
+    },
+    "highlights": ["Suối khoáng nóng Minera Bình Châu", "Cầu ngắm biển Hamptons Pier", "Bãi biển Hồ Tràm", "Rừng nguyên sinh Bình Châu - Phước Bửu", "Tổ hợp resort Melia / InterContinental / Angsana"],
+    "signature_foods": ["Hải sản chợ Lưới Hồ Tràm", "Lẩu cá bớp", "Hàu nướng phô mai", "Tôm hùm nướng mọi"],
+    "description": "Thiên đường nghỉ dưỡng resort 5 sao và suối khoáng nóng gần TP.HCM nhất, biển sạch, yên tĩnh và sang trọng."
+  },
+  {
+    "id": "dongthap",
+    "name": "Đồng Tháp (Sa Đéc - Tràm Chim)",
+    "province": "Đồng Tháp",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 10.2908,
+    "lng": 105.7564,
+    "tags": ["sông nước", "chill", "văn hóa", "thiên nhiên", "ẩm thực", "chụp ảnh", "tiết kiệm", "gần"],
+    "best_months": [9, 10, 11, 12, 1, 2],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 880000,
+      "experience": 1650000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 2.8, "flight_hours": null, "road_cost_rt": 340000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 33.0, "flight_hours": 5.0, "road_cost_rt": 1950000, "flight_cost_rt": 3600000},
+      "danang": {"road_hours": 19.0, "flight_hours": 4.2, "road_cost_rt": 1250000, "flight_cost_rt": 2800000}
+    },
+    "highlights": ["Làng hoa kiểng Sa Đéc", "Vườn quốc gia Tràm Chim", "Nhà cổ Huỳnh Thủy Lê", "Khu di tích sinh thái Xẻo Quýt", "Đồng Sen Tháp Mười"],
+    "signature_foods": ["Hủ tiếu Sa Đéc", "Cá lóc nướng trui cuốn lá sen non", "Lẩu cá linh bông điên điển", "Nem Lai Vung", "Bánh xèo Cao Lãnh"],
+    "description": "Đất Sen Hồng bình yên với làng hoa trăm tuổi Sa Đéc, rừng tràm xanh ngát và ẩm thực miệt vườn cực kỳ dễ chịu."
+  },
+  {
+    "id": "namdu",
+    "name": "Quần đảo Nam Du",
+    "province": "Kiên Giang",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 9.6798,
+    "lng": 104.3547,
+    "tags": ["biển", "đảo", "hoang sơ", "hải sản", "khám phá", "chụp ảnh", "tiết kiệm"],
+    "best_months": [12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1050000,
+      "experience": 1900000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 8.5, "flight_hours": 3.5, "road_cost_rt": 950000, "flight_cost_rt": 2700000},
+      "hanoi": {"road_hours": null, "flight_hours": 5.5, "road_cost_rt": null, "flight_cost_rt": 4100000},
+      "danang": {"road_hours": null, "flight_hours": 4.8, "road_cost_rt": null, "flight_cost_rt": 3400000}
+    },
+    "highlights": ["Bãi Cây Mến", "Hòn Mấu", "Hòn Hai Bờ Đập", "Hải đăng Nam Du", "Bãi Ngự", "Lặn ngắm san hô"],
+    "signature_foods": ["Cá xương xanh nướng bẹ chuối", "Nhum biển nướng mỡ hành", "Sò điệp nướng", "Mực trứng hấp gừng", "Canh chua cá bớp"],
+    "description": "Quần đảo hoang sơ tuyệt đẹp của Kiên Giang với hàng dừa nghiêng Bãi Cây Mến và hải sản tươi sống giá rất mềm."
+  },
+  {
+    "id": "mangden",
+    "name": "Măng Đen",
+    "province": "Kon Tum",
+    "region": "Tây Nguyên",
+    "lat": 14.5975,
+    "lng": 108.2886,
+    "tags": ["núi", "chill", "chữa lành", "mát mẻ", "thiên nhiên", "cà phê", "yên bình", "hoang sơ", "nghỉ dưỡng"],
+    "best_months": [10, 11, 12, 1, 2, 3, 4],
+    "rainy_months": [7, 8, 9],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 550000,
+      "balanced": 1050000,
+      "experience": 2100000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 11.5, "flight_hours": 2.8, "road_cost_rt": 850000, "flight_cost_rt": 2500000},
+      "hanoi": {"road_hours": 22.0, "flight_hours": 3.5, "road_cost_rt": 1500000, "flight_cost_rt": 3200000},
+      "danang": {"road_hours": 6.0, "flight_hours": null, "road_cost_rt": 600000, "flight_cost_rt": null}
+    },
+    "highlights": ["Thác Pa Sỹ", "Hồ Đắk Ke", "Rừng thông Măng Đen", "Chùa Khánh Lâm", "Khu 37 hộ săn mây", "Đồi Đức Mẹ Măng Đen"],
+    "signature_foods": ["Lẩu xuyên tiêu", "Gà nướng cơm lam", "Gỏi lá Kon Tum", "Cá tầm nướng", "Cà phê rang mộc"],
+    "description": "Thủ phủ du lịch chữa lành giữa đại ngàn rừng thông Tây Nguyên, khí hậu mát lạnh quanh năm và vô cùng yên tĩnh."
+  },
+  {
+    "id": "phuquy",
+    "name": "Đảo Phú Quý",
+    "province": "Bình Thuận",
+    "region": "Nam Trung Bộ",
+    "lat": 10.5256,
+    "lng": 108.9436,
+    "tags": ["biển", "đảo", "hoang sơ", "chụp ảnh", "hải sản", "khám phá", "chill"],
+    "best_months": [12, 1, 2, 3, 4, 5, 6],
+    "rainy_months": [9, 10, 11],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 620000,
+      "balanced": 1080000,
+      "experience": 1950000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 6.0, "flight_hours": null, "road_cost_rt": 1150000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": null, "flight_hours": 7.5, "road_cost_rt": null, "flight_cost_rt": 4200000},
+      "danang": {"road_hours": 16.5, "flight_hours": 6.5, "road_cost_rt": 1600000, "flight_cost_rt": 3300000}
+    },
+    "highlights": ["Gành Hang & Hồ Vô Cực", "Dốc Phượt", "Cây Cô Đơn", "Hòn Tranh", "Vịnh Triều Dương", "Cột mốc chủ quyền & Điện gió"],
+    "signature_foods": ["Cua huỳnh đế", "Bò nóng Phú Quý", "Cua mặt trăng", "Cá mú đỏ hấp", "Gỏi ốc giác"],
+    "description": "Hòn đảo nhỏ nước xanh trong vắt cực hot với giới trẻ, kết hợp cao tốc TP.HCM - Phan Thiết và tàu cao tốc chỉ ~2,5 tiếng."
+  },
+  {
+    "id": "vinhhy",
+    "name": "Vịnh Vĩnh Hy - Ninh Thuận",
+    "province": "Ninh Thuận",
+    "region": "Nam Trung Bộ",
+    "lat": 11.7208,
+    "lng": 109.1939,
+    "tags": ["biển", "vịnh", "nghỉ dưỡng", "hoang sơ", "chụp ảnh", "hải sản", "chill", "thiên nhiên"],
+    "best_months": [1, 2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1150000,
+      "experience": 2800000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 5.5, "flight_hours": 2.3, "road_cost_rt": 650000, "flight_cost_rt": 2400000},
+      "hanoi": {"road_hours": 25.0, "flight_hours": 3.2, "road_cost_rt": 1600000, "flight_cost_rt": 3400000},
+      "danang": {"road_hours": 10.5, "flight_hours": 2.2, "road_cost_rt": 800000, "flight_cost_rt": 2300000}
+    },
+    "highlights": ["Vịnh Vĩnh Hy (tàu đáy kính ngắm san hô)", "Hang Rái", "Vườn Quốc gia Núi Chúa", "Vườn nho Thái An", "Đồi cát Nam Cương", "Cung đường ven biển DT702"],
+    "signature_foods": ["Hải sản nhà bè Vĩnh Hy", "Bánh căn Phan Rang", "Thịt cừu nướng", "Cơm gà Phan Rang", "Nho tươi Ninh Thuận"],
+    "description": "Một trong bốn vịnh biển đẹp nhất Việt Nam với cung đường ven biển ngoạn mục, nắng quanh năm và hải sản nhà bè cực tươi."
+  },
+  {
+    "id": "culaocham",
+    "name": "Đảo Cù Lao Chàm",
+    "province": "Quảng Nam",
+    "region": "Miền Trung",
+    "lat": 15.9570,
+    "lng": 108.5130,
+    "tags": ["biển", "đảo", "hoang sơ", "thiên nhiên", "hải sản", "khám phá", "chill"],
+    "best_months": [3, 4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 620000,
+      "balanced": 1080000,
+      "experience": 2000000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 17.5, "flight_hours": 2.5, "road_cost_rt": 1400000, "flight_cost_rt": 2800000},
+      "hanoi": {"road_hours": 15.5, "flight_hours": 2.5, "road_cost_rt": 1300000, "flight_cost_rt": 2800000},
+      "danang": {"road_hours": 1.3, "flight_hours": null, "road_cost_rt": 550000, "flight_cost_rt": null}
+    },
+    "highlights": ["Bãi Ông & Bãi Chồng", "Lặn ngắm san hô Hòn Dài", "Chùa Hải Tạng", "Giếng cổ Chăm", "Eo Gió Cù Lao Chàm"],
+    "signature_foods": ["Cua đá Cù Lao Chàm", "Rau rừng chấm mắm nêm", "Ốc vú nàng", "Mực một nắng", "Bánh ít lá gai"],
+    "description": "Khu dự trữ sinh quyển thế giới không túi nilon, nước biển trong xanh sát Hội An và cực hợp lặn san hô."
+  },
+  {
+    "id": "caobang",
+    "name": "Cao Bằng (Thác Bản Giốc)",
+    "province": "Cao Bằng",
+    "region": "Đông Bắc",
+    "lat": 22.8569,
+    "lng": 106.7225,
+    "tags": ["núi", "thiên nhiên", "khám phá", "hoang sơ", "chụp ảnh", "văn hóa", "phượt"],
+    "best_months": [8, 9, 10, 11, 3, 4],
+    "rainy_months": [6, 7],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 620000,
+      "balanced": 1100000,
+      "experience": 2050000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 8.5, "road_cost_rt": null, "flight_cost_rt": 4000000},
+      "hanoi": {"road_hours": 6.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null},
+      "danang": {"road_hours": 20.5, "flight_hours": 7.5, "road_cost_rt": 1500000, "flight_cost_rt": 3100000}
+    },
+    "highlights": ["Thác Bản Giốc", "Động Ngườm Ngao", "Làng đá cổ Khuổi Ky", "Khu di tích Pác Bó & Suối Lê-nin", "Núi Mắt Thần (Núi Thủng)", "Đèo Mã Phục"],
+    "signature_foods": ["Phở chua Cao Bằng", "Vịt quay 7 vị", "Bánh cuốn canh xương", "Hạt dẻ Trùng Khánh", "Lạp xưởng gác bếp"],
+    "description": "Công viên địa chất toàn cầu UNESCO với Thác Bản Giốc hùng vĩ, Núi Mắt Thần kỳ ảo và văn hóa Tày - Nùng đặc sắc."
+  },
+  {
+    "id": "taxua",
+    "name": "Tà Xùa",
+    "province": "Sơn La",
+    "region": "Tây Bắc",
+    "lat": 21.3095,
+    "lng": 104.4422,
+    "tags": ["núi", "săn mây", "chill", "mát mẻ", "chụp ảnh", "khám phá", "hoang sơ", "cà phê"],
+    "best_months": [10, 11, 12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 580000,
+      "balanced": 1050000,
+      "experience": 1950000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 7.5, "road_cost_rt": null, "flight_cost_rt": 3900000},
+      "hanoi": {"road_hours": 5.5, "flight_hours": null, "road_cost_rt": 600000, "flight_cost_rt": null},
+      "danang": {"road_hours": 19.5, "flight_hours": 6.5, "road_cost_rt": 1400000, "flight_cost_rt": 3000000}
+    },
+    "highlights": ["Sống lưng khủng long Háng Đồng", "Mỏm Cá Heo", "Cây Cô Đơn Tà Xùa", "Đỉnh Gió & Thào Chua Chải", "Các quán cà phê săn mây"],
+    "signature_foods": ["Lẩu gà đen", "Thịt trâu gác bếp", "Cơm lam nướng", "Nướng bản địa Tây Bắc", "Trà Shan Tuyết cổ thụ"],
+    "description": "Thánh địa săn mây quốc dân của Tây Bắc với biển mây bồng bềnh và loạt homestay/café gỗ view núi siêu đẹp."
+  },
+  {
+    "id": "mucangchai",
+    "name": "Mù Cang Chải",
+    "province": "Yên Bái",
+    "region": "Tây Bắc",
+    "lat": 21.8495,
+    "lng": 104.0870,
+    "tags": ["núi", "thiên nhiên", "chụp ảnh", "khám phá", "văn hóa", "hoang sơ", "phượt"],
+    "best_months": [5, 6, 9, 10],
+    "rainy_months": [7, 8],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1150000,
+      "experience": 2600000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 8.5, "road_cost_rt": null, "flight_cost_rt": 4000000},
+      "hanoi": {"road_hours": 6.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null},
+      "danang": {"road_hours": 20.5, "flight_hours": 7.5, "road_cost_rt": 1500000, "flight_cost_rt": 3100000}
+    },
+    "highlights": ["Đồi Mâm Xôi La Pán Tẩn", "Đồi Móng Ngựa", "Đèo Khau Phạ (bay dù lượn)", "Rừng trúc Mồ Dề", "Thung lũng Tú Lệ & suối khoáng nóng"],
+    "signature_foods": ["Xôi nếp Tú Lệ", "Cốm Tú Lệ", "Cá hồi Khau Phạ", "Gà đồi nướng mắc khén", "Táo mèo"],
+    "description": "Kiệt tác ruộng bậc thang di sản quốc gia, đẹp ngoạn mục nhất vào mùa nước đổ (tháng 5–6) và mùa lúa chín vàng (tháng 9–10)."
+  },
+  {
+    "id": "tamdao",
+    "name": "Tam Đảo",
+    "province": "Vĩnh Phúc",
+    "region": "Miền Bắc",
+    "lat": 21.4567,
+    "lng": 105.6458,
+    "tags": ["núi", "chill", "mát mẻ", "nghỉ dưỡng", "gần", "cà phê", "lãng mạn", "cuối tuần", "chụp ảnh"],
+    "best_months": [3, 4, 5, 6, 9, 10, 11],
+    "rainy_months": [7, 8],
+    "min_days": 1,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 600000,
+      "balanced": 1150000,
+      "experience": 2400000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 3.5, "road_cost_rt": null, "flight_cost_rt": 3500000},
+      "hanoi": {"road_hours": 1.6, "flight_hours": null, "road_cost_rt": 320000, "flight_cost_rt": null},
+      "danang": {"road_hours": 15.5, "flight_hours": 2.8, "road_cost_rt": 1150000, "flight_cost_rt": 2600000}
+    },
+    "highlights": ["Nhà thờ Đá Tam Đảo", "Quán Gió Tam Đảo", "Cầu Mây", "Thác Bạc", "Đền Bà Chúa Thượng Ngàn", "Lâu đài Tam Đảo"],
+    "signature_foods": ["Ngọn su su xào tỏi", "Gà đồi nướng đất sét", "Lợn mán nướng", "Thịt bò tái kiến đốt", "Đồ nướng quảng trường"],
+    "description": "Đà Lạt thu nhỏ của miền Bắc chỉ cách Hà Nội hơn 1,5 tiếng, không khí bốn mùa trong một ngày và cực nhiều homestay/villa nghỉ dưỡng."
+  },
+  {
+    "id": "yty",
+    "name": "Y Tý",
+    "province": "Lào Cai",
+    "region": "Tây Bắc",
+    "lat": 22.6606,
+    "lng": 103.6228,
+    "tags": ["núi", "hoang sơ", "hẻo lánh", "săn mây", "phượt", "khám phá", "văn hóa", "chụp ảnh"],
+    "best_months": [9, 10, 11, 12, 1, 2, 3],
+    "rainy_months": [6, 7, 8],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 920000,
+      "experience": 1650000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 9.5, "road_cost_rt": null, "flight_cost_rt": 4100000},
+      "hanoi": {"road_hours": 7.5, "flight_hours": null, "road_cost_rt": 750000, "flight_cost_rt": null},
+      "danang": {"road_hours": 21.5, "flight_hours": 8.5, "road_cost_rt": 1600000, "flight_cost_rt": 3200000}
+    },
+    "highlights": ["Thung lũng mây Ngải Thầu Thượng", "Bản nhà trình tường người Hà Nhì (Lao Chải)", "Công viên Choản Thèn", "Rừng già Y Tý", "Cầu Thiên Sinh"],
+    "signature_foods": ["Lẩu gà đen", "Bia Hà Nhì", "Củ Hà Thủ Ô", "Lợn bản nướng", "Rau cải mèo"],
+    "description": "Xã vùng biên hẻo lánh bậc nhất Lào Cai ở độ cao 2.000m, nơi săn mây hoang sơ và ngắm nhà trình tường cổ của người Hà Nhì."
+  },
+  {
+    "id": "bacha",
+    "name": "Bắc Hà",
+    "province": "Lào Cai",
+    "region": "Tây Bắc",
+    "lat": 22.5364,
+    "lng": 104.2903,
+    "tags": ["núi", "văn hóa", "hoang sơ", "hẻo lánh", "ẩm thực", "chụp ảnh", "tiết kiệm"],
+    "best_months": [2, 3, 4, 5, 9, 10, 11],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 500000,
+      "balanced": 880000,
+      "experience": 1550000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 8.0, "road_cost_rt": null, "flight_cost_rt": 3950000},
+      "hanoi": {"road_hours": 5.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null},
+      "danang": {"road_hours": 20.0, "flight_hours": 7.0, "road_cost_rt": 1450000, "flight_cost_rt": 3050000}
+    },
+    "highlights": ["Chợ phiên Bắc Hà (Chủ nhật)", "Dinh Hoàng A Tưởng", "Thung lũng hoa Bắc Hà", "Bản Phố", "Đồi mận Tam Hoa"],
+    "signature_foods": ["Phở chua Bắc Hà", "Thắng cố ngựa", "Xôi ngũ sắc", "Rượu ngô Bản Phố", "Mận Tam Hoa"],
+    "description": "Cao nguyên trắng yên bình với phiên chợ vùng cao rực rỡ sắc màu bậc nhất Tây Bắc, chưa bị thương mại hóa như Sa Pa."
+  },
+  {
+    "id": "hoangsuphi",
+    "name": "Hoàng Su Phì",
+    "province": "Hà Giang",
+    "region": "Đông Bắc",
+    "lat": 22.7420,
+    "lng": 104.6778,
+    "tags": ["núi", "hoang sơ", "hẻo lánh", "săn mây", "trekking", "thiên nhiên", "chụp ảnh", "chill"],
+    "best_months": [5, 6, 9, 10, 11],
+    "rainy_months": [7, 8],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 580000,
+      "balanced": 1150000,
+      "experience": 2400000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 8.8, "road_cost_rt": null, "flight_cost_rt": 4050000},
+      "hanoi": {"road_hours": 6.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null},
+      "danang": {"road_hours": 20.5, "flight_hours": 7.8, "road_cost_rt": 1500000, "flight_cost_rt": 3150000}
+    },
+    "highlights": ["Ruộng bậc thang Bản Phùng", "Bản Luốc & Nậm Ty", "Đỉnh Chiêu Lầu Thi săn mây", "Thông Nguyên (Panhou Retreat)", "Đỉnh Tây Côn Lĩnh"],
+    "signature_foods": ["Cá chép ruộng nướng", "Thịt chuột La Chí", "Cốm nếp Hoàng Su Phì", "Trà Shan Tuyết Phìn Hồ"],
+    "description": "Cung đường ruộng bậc thang hoang sơ và hiểm trở nhất Hà Giang, có cả các eco-retreat ẩn mình cực đẹp ở Thông Nguyên."
+  },
+  {
+    "id": "binhlieu",
+    "name": "Bình Liêu",
+    "province": "Quảng Ninh",
+    "region": "Đông Bắc",
+    "lat": 21.5228,
+    "lng": 107.4003,
+    "tags": ["núi", "hoang sơ", "hẻo lánh", "trekking", "phượt", "chụp ảnh", "tiết kiệm"],
+    "best_months": [10, 11, 12, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 500000,
+      "balanced": 900000,
+      "experience": 1650000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 6.5, "road_cost_rt": null, "flight_cost_rt": 3700000},
+      "hanoi": {"road_hours": 4.5, "flight_hours": null, "road_cost_rt": 540000, "flight_cost_rt": null},
+      "danang": {"road_hours": 18.0, "flight_hours": 5.5, "road_cost_rt": 1350000, "flight_cost_rt": 2800000}
+    },
+    "highlights": ["Sống lưng khủng long mốc 1305", "Cột mốc biên giới 1297 (đồi cỏ lau)", "Thác Khe Vằn", "Đỉnh Cao Xiêm", "Chợ phiên Đồng Văn Bình Liêu"],
+    "signature_foods": ["Miến dong Bình Liêu", "Phở xào", "Gà bản nướng mật ong", "Bánh coóc mò", "Xôi ngũ sắc"],
+    "description": "Sa Pa thu nhỏ của Quảng Ninh sát biên giới, nổi tiếng với đường tuần tra biên giới và mùa cỏ lau trắng tháng 10–11."
+  },
+  {
+    "id": "coto",
+    "name": "Đảo Cô Tô",
+    "province": "Quảng Ninh",
+    "region": "Miền Bắc",
+    "lat": 20.9850,
+    "lng": 107.7647,
+    "tags": ["biển", "đảo", "hoang sơ", "hải sản", "chụp ảnh", "chill"],
+    "best_months": [4, 5, 6, 7, 8, 9],
+    "rainy_months": [7, 8],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 650000,
+      "balanced": 1150000,
+      "experience": 2100000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 6.0, "road_cost_rt": null, "flight_cost_rt": 3900000},
+      "hanoi": {"road_hours": 4.8, "flight_hours": null, "road_cost_rt": 950000, "flight_cost_rt": null},
+      "danang": {"road_hours": 18.5, "flight_hours": 5.0, "road_cost_rt": 1600000, "flight_cost_rt": 3100000}
+    },
+    "highlights": ["Bãi biển Vàn Chảy", "Bãi Hồng Vàn", "Đảo Cô Tô Con (không người ở)", "Bãi đá Cầu Mỵ", "Hải đăng Cô Tô"],
+    "signature_foods": ["Mực một nắng Cô Tô", "Bề bề nướng", "Cầu gai (nhum biển)", "Sá sùng", "Ốc móng tay"],
+    "description": "Hòn đảo tiền tiêu ngoài khơi Quảng Ninh với bãi cát mịn hoang sơ, hoàng hôn rực rỡ và đảo Cô Tô Con nước trong vắt."
+  },
+  {
+    "id": "quanlan",
+    "name": "Đảo Quan Lạn - Minh Châu",
+    "province": "Quảng Ninh",
+    "region": "Miền Bắc",
+    "lat": 20.8964,
+    "lng": 107.5036,
+    "tags": ["biển", "đảo", "hoang sơ", "hẻo lánh", "yên bình", "chill", "nghỉ dưỡng", "hải sản"],
+    "best_months": [4, 5, 6, 7, 8, 9],
+    "rainy_months": [7, 8],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 620000,
+      "balanced": 1150000,
+      "experience": 2500000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 5.5, "road_cost_rt": null, "flight_cost_rt": 3800000},
+      "hanoi": {"road_hours": 4.3, "flight_hours": null, "road_cost_rt": 850000, "flight_cost_rt": null},
+      "danang": {"road_hours": 18.0, "flight_hours": 4.8, "road_cost_rt": 1500000, "flight_cost_rt": 3000000}
+    },
+    "highlights": ["Bãi biển Minh Châu (cát trắng mịn)", "Eo Gió Quan Lạn", "Dòng sông đôi bờ cát trắng", "Bãi Robinson hoang sơ", "Đình cổ Quan Lạn"],
+    "signature_foods": ["Sá sùng Quan Lạn", "Cù kỳ hấp", "Tu hài nướng mỡ hành", "Bún hải sản"],
+    "description": "Hòn đảo yên tĩnh giữa vịnh Bái Tử Long, cát trắng mịn không dính chân và rất ít xô bồ hơn Hạ Long - Cát Bà."
+  },
+  {
+    "id": "babe",
+    "name": "Hồ Ba Bể",
+    "province": "Bắc Kạn",
+    "region": "Đông Bắc",
+    "lat": 22.4167,
+    "lng": 105.6167,
+    "tags": ["thiên nhiên", "hoang sơ", "hẻo lánh", "chill", "yên bình", "văn hóa", "khám phá", "tiết kiệm"],
+    "best_months": [3, 4, 5, 9, 10, 11],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 880000,
+      "experience": 1650000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 7.0, "road_cost_rt": null, "flight_cost_rt": 3800000},
+      "hanoi": {"road_hours": 4.8, "flight_hours": null, "road_cost_rt": 520000, "flight_cost_rt": null},
+      "danang": {"road_hours": 18.5, "flight_hours": 6.0, "road_cost_rt": 1350000, "flight_cost_rt": 2900000}
+    },
+    "highlights": ["Du thuyền Hồ Ba Bể", "Bản Pác Ngòi (homestay nhà sàn Tày)", "Động Puông", "Thác Đầu Đẳng", "Ao Tiên", "Động Hua Mạ"],
+    "signature_foods": ["Cá nướng Hồ Ba Bể", "Tôm chua Ba Bể", "Lợn sữa quay", "Gà đồi", "Xôi Đăm Đeng"],
+    "description": "Hồ nước ngọt tự nhiên trên núi lớn nhất Việt Nam, xanh ngọc bích giữa rừng nguyên sinh, cực hợp nghỉ ngơi tách biệt phố thị."
+  },
+  {
+    "id": "nahang",
+    "name": "Na Hang - Lâm Bình",
+    "province": "Tuyên Quang",
+    "region": "Đông Bắc",
+    "lat": 22.3536,
+    "lng": 105.4025,
+    "tags": ["thiên nhiên", "hoang sơ", "hẻo lánh", "khám phá", "chill", "yên bình", "tiết kiệm"],
+    "best_months": [3, 4, 5, 9, 10, 11],
+    "rainy_months": [6, 7, 8],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 850000,
+      "experience": 1550000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 7.5, "road_cost_rt": null, "flight_cost_rt": 3850000},
+      "hanoi": {"road_hours": 5.2, "flight_hours": null, "road_cost_rt": 560000, "flight_cost_rt": null},
+      "danang": {"road_hours": 19.0, "flight_hours": 6.5, "road_cost_rt": 1400000, "flight_cost_rt": 2950000}
+    },
+    "highlights": ["Hồ sinh thái Na Hang - 99 ngọn núi", "Cọc Vài Phạ", "Thác Khuổi Nhi (cá rỉa chân tự nhiên)", "Thác Mơ", "Làng văn hóa Thượng Lâm"],
+    "signature_foods": ["Cá lăng sông Gâm", "Thịt trâu khô", "Rượu ngô men lá Na Hang", "Lợn tên lửa", "Rau dớn rừng"],
+    "description": "Được ví như Hạ Long giữa đại ngàn với mặt hồ xanh mướt vây quanh bởi 99 ngọn núi đá vôi, rất ít khách du lịch đại trà."
+  },
+  {
+    "id": "huulien",
+    "name": "Hữu Liên - Thảo nguyên Đồng Lâm",
+    "province": "Lạng Sơn",
+    "region": "Đông Bắc",
+    "lat": 21.6540,
+    "lng": 106.3510,
+    "tags": ["thiên nhiên", "chill", "hoang sơ", "hẻo lánh", "cắm trại", "gần", "yên bình", "gia đình", "tiết kiệm"],
+    "best_months": [3, 4, 5, 9, 10, 11, 12],
+    "rainy_months": [6, 7, 8],
+    "min_days": 1,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 880000,
+      "experience": 1650000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 4.8, "road_cost_rt": null, "flight_cost_rt": 3600000},
+      "hanoi": {"road_hours": 2.4, "flight_hours": null, "road_cost_rt": 340000, "flight_cost_rt": null},
+      "danang": {"road_hours": 16.5, "flight_hours": 3.8, "road_cost_rt": 1200000, "flight_cost_rt": 2700000}
+    },
+    "highlights": ["Thảo nguyên Đồng Lâm (cắm trại, ngắm ngựa)", "Hồ Nông Dùng (chèo kayak)", "Rừng đặc dụng Hữu Liên", "Đập Bắc Mỏ", "Làng du lịch cộng đồng Hữu Liên"],
+    "signature_foods": ["Vịt quay Lạng Sơn", "Khâu nhục", "Bánh bí đỏ", "Cá suối nướng", "Nem nướng Hữu Lũng"],
+    "description": "Thảo nguyên xanh rộng mênh mông không sóng điện thoại ở vài khu vực, cách Hà Nội chỉ hơn 2 tiếng — thiên đường cắm trại & chữa lành."
+  },
+  {
+    "id": "dienbien",
+    "name": "Điện Biên - A Pa Chải",
+    "province": "Điện Biên",
+    "region": "Tây Bắc",
+    "lat": 21.3860,
+    "lng": 103.0230,
+    "tags": ["núi", "lịch sử", "hẻo lánh", "hoang sơ", "khám phá", "phượt", "văn hóa"],
+    "best_months": [11, 12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 3,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 560000,
+      "balanced": 1020000,
+      "experience": 1900000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": null, "flight_hours": 2.5, "road_cost_rt": null, "flight_cost_rt": 3600000},
+      "hanoi": {"road_hours": 9.5, "flight_hours": 1.0, "road_cost_rt": 800000, "flight_cost_rt": 2200000},
+      "danang": {"road_hours": 23.0, "flight_hours": 3.5, "road_cost_rt": 1650000, "flight_cost_rt": 3300000}
+    },
+    "highlights": ["Đồi A1 & Hầm Đờ Cát", "Bảo tàng Chiến thắng Điện Biên Phủ", "Đèo Pha Đin", "Cực Tây A Pa Chải (ngã ba biên giới)", "Hồ Pá Khoang", "Mùa hoa ban tháng 3"],
+    "signature_foods": ["Cá nướng Pa Pỉnh Tộp", "Xôi nếp nương Điện Biên", "Gà nướng mắc khén", "Vịt om hoa chuối", "Thịt trâu gác bếp"],
+    "description": "Vùng đất lịch sử oai hùng cực Tây Tổ quốc, có sân bay bay thẳng và trải nghiệm chinh phục cột mốc A Pa Chải một tiếng gà gáy ba nước cùng nghe."
+  },
+  {
+    "id": "binhhung",
+    "name": "Đảo Bình Hưng - Bình Ba",
+    "province": "Khánh Hòa",
+    "region": "Nam Trung Bộ",
+    "lat": 11.7850,
+    "lng": 109.2220,
+    "tags": ["biển", "đảo", "hoang sơ", "hải sản", "chụp ảnh", "tiết kiệm", "chill"],
+    "best_months": [2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 580000,
+      "balanced": 1020000,
+      "experience": 1850000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 5.5, "flight_hours": 2.0, "road_cost_rt": 700000, "flight_cost_rt": 2400000},
+      "hanoi": {"road_hours": 25.0, "flight_hours": 3.0, "road_cost_rt": 1600000, "flight_cost_rt": 3300000},
+      "danang": {"road_hours": 10.0, "flight_hours": 2.0, "road_cost_rt": 800000, "flight_cost_rt": 2250000}
+    },
+    "highlights": ["Bãi Nước Ngọt (vừa biển vừa suối)", "Bãi Kinh", "Hải đăng Hòn Chút", "Bãi Đá Trứng", "Tắm biển & lặn san hô nhà bè"],
+    "signature_foods": ["Tôm hùm nướng phô mai", "Nhum nướng mỡ hành", "Bánh căn mực", "Ốc mặt trăng", "Cháo hải sản"],
+    "description": "Đảo tôm hùm nước biển xanh ngọc nhìn thấu đáy nằm ngay cung đường Vĩnh Hy - Cam Ranh, ăn hải sản trên bè cực đã."
+  },
+  {
+    "id": "diepson",
+    "name": "Đảo Điệp Sơn - Mũi Đôi (Vịnh Vân Phong)",
+    "province": "Khánh Hòa",
+    "region": "Nam Trung Bộ",
+    "lat": 12.7160,
+    "lng": 109.2910,
+    "tags": ["biển", "đảo", "hoang sơ", "hẻo lánh", "trekking", "khám phá", "chụp ảnh"],
+    "best_months": [1, 2, 3, 4, 5, 6, 7, 8],
+    "rainy_months": [10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 580000,
+      "balanced": 1050000,
+      "experience": 1950000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 7.0, "flight_hours": 2.5, "road_cost_rt": 750000, "flight_cost_rt": 2500000},
+      "hanoi": {"road_hours": 23.0, "flight_hours": 3.2, "road_cost_rt": 1550000, "flight_cost_rt": 3350000},
+      "danang": {"road_hours": 8.5, "flight_hours": 2.3, "road_cost_rt": 700000, "flight_cost_rt": 2300000}
+    },
+    "highlights": ["Con đường đi bộ giữa biển Điệp Sơn", "Mũi Đôi (Cực Đông đón bình minh đầu tiên trên đất liền)", "Bãi Sơn Đừng hoang sơ", "Vịnh Vân Phong"],
+    "signature_foods": ["Mực lá nướng", "Bánh canh chả cá Vạn Giã", "Ghẹ hấp", "Ốc hương nướng mọi"],
+    "description": "Vùng vịnh cực kỳ hoang sơ phía Bắc Khánh Hòa, nổi tiếng với con đường cát đi bộ giữa biển và hành trình trekking Cực Đông Mũi Đôi."
+  },
+  {
+    "id": "langco",
+    "name": "Vịnh Lăng Cô - VQG Bạch Mã",
+    "province": "Thừa Thiên Huế",
+    "region": "Miền Trung",
+    "lat": 16.2380,
+    "lng": 108.0790,
+    "tags": ["biển", "núi", "nghỉ dưỡng", "trekking", "thiên nhiên", "hoang sơ", "chill", "lãng mạn"],
+    "best_months": [3, 4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 620000,
+      "balanced": 1250000,
+      "experience": 3000000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 17.0, "flight_hours": 2.0, "road_cost_rt": 1150000, "flight_cost_rt": 2500000},
+      "hanoi": {"road_hours": 13.5, "flight_hours": 2.0, "road_cost_rt": 950000, "flight_cost_rt": 2500000},
+      "danang": {"road_hours": 0.9, "flight_hours": null, "road_cost_rt": 260000, "flight_cost_rt": null}
+    },
+    "highlights": ["Vịnh biển Lăng Cô & Đèo Hải Vân", "Đầm Lập An (tuyệt tình cốc)", "VQG Bạch Mã (Ngũ Hồ & Thác Đỗ Quyên 300m)", "Hải Vọng Đài", "Resort Banyan Tree / Angsana Lăng Cô"],
+    "signature_foods": ["Hàu Đầm Lập An", "Bánh canh chả cua Lăng Cô", "Vẹm xanh nướng mỡ hành", "Sò huyết"],
+    "description": "Điểm giao thoa tuyệt đẹp giữa biển vịnh Lăng Cô và rừng mưa Bạch Mã mát lạnh, vừa hợp trekking thác cao vừa hợp nghỉ dưỡng đẳng cấp."
+  },
+  {
+    "id": "conco",
+    "name": "Đảo Cồn Cỏ",
+    "province": "Quảng Trị",
+    "region": "Bắc Trung Bộ",
+    "lat": 17.1589,
+    "lng": 107.3408,
+    "tags": ["biển", "đảo", "hoang sơ", "hẻo lánh", "lịch sử", "khám phá", "thiên nhiên"],
+    "best_months": [3, 4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11, 12],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 580000,
+      "balanced": 980000,
+      "experience": 1700000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 20.0, "flight_hours": 3.5, "road_cost_rt": 1400000, "flight_cost_rt": 2900000},
+      "hanoi": {"road_hours": 11.5, "flight_hours": 3.0, "road_cost_rt": 950000, "flight_cost_rt": 2700000},
+      "danang": {"road_hours": 4.2, "flight_hours": null, "road_cost_rt": 750000, "flight_cost_rt": null}
+    },
+    "highlights": ["Rừng nguyên sinh trên đảo núi lửa", "Bến Nghè đón bình minh", "Hải đăng Cồn Cỏ", "Bãi Tranh lặn san hô", "Cột cờ Tổ quốc đảo tiền tiêu"],
+    "signature_foods": ["Cua đá Cồn Cỏ", "Hàu sữa", "Ốc nón", "Cá mú đỏ hấp", "Rong nho tự nhiên"],
+    "description": "Hòn đảo tiền tiêu cực kỳ hoang sơ và ít người biết ở Quảng Trị, hơn 70% diện tích là rừng nguyên sinh sát biển."
+  },
+  {
+    "id": "thiencam",
+    "name": "Biển Thiên Cầm - Hồ Kẻ Gỗ",
+    "province": "Hà Tĩnh",
+    "region": "Bắc Trung Bộ",
+    "lat": 18.2586,
+    "lng": 106.1144,
+    "tags": ["biển", "hoang sơ", "yên bình", "hải sản", "gia đình", "tiết kiệm", "chill"],
+    "best_months": [4, 5, 6, 7, 8],
+    "rainy_months": [9, 10, 11],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 880000,
+      "experience": 1750000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 23.0, "flight_hours": 3.0, "road_cost_rt": 1500000, "flight_cost_rt": 2900000},
+      "hanoi": {"road_hours": 6.0, "flight_hours": 2.0, "road_cost_rt": 600000, "flight_cost_rt": 2300000},
+      "danang": {"road_hours": 7.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null}
+    },
+    "highlights": ["Bãi biển Thiên Cầm hình cánh cung", "Đảo Hòn Bớc & Hòn Én", "Hồ Kẻ Gỗ", "Chùa Cầm Sơn", "Bãi đá Thiên Cầm"],
+    "signature_foods": ["Mực nhảy Vũng Áng", "Cháo lươn Hà Tĩnh", "Gỏi cá đục", "Kẹo cu đơ", "Ram bánh mướt"],
+    "description": "Bãi biển sạch, sóng êm và cực kỳ yên tĩnh của Hà Tĩnh, nổi tiếng với đặc sản mực nhảy tươi rói ăn ngay trên bè."
+  },
+  {
+    "id": "pumat",
+    "name": "VQG Pù Mát - Con Cuông",
+    "province": "Nghệ An",
+    "region": "Bắc Trung Bộ",
+    "lat": 18.9690,
+    "lng": 104.8080,
+    "tags": ["thiên nhiên", "hoang sơ", "hẻo lánh", "trekking", "khám phá", "văn hóa", "tiết kiệm"],
+    "best_months": [3, 4, 5, 6, 7, 8, 9],
+    "rainy_months": [10, 11],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 480000,
+      "balanced": 850000,
+      "experience": 1550000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 25.0, "flight_hours": 3.5, "road_cost_rt": 1600000, "flight_cost_rt": 3000000},
+      "hanoi": {"road_hours": 6.5, "flight_hours": 2.8, "road_cost_rt": 620000, "flight_cost_rt": 2400000},
+      "danang": {"road_hours": 9.5, "flight_hours": null, "road_cost_rt": 750000, "flight_cost_rt": null}
+    },
+    "highlights": ["Thác Khe Kèm (cao 150m)", "Đi thuyền thượng nguồn Sông Giăng", "Đập Phà Lài", "Bản Nưa & Bản Xiềng (người Thái)", "Suối nước Mọc"],
+    "signature_foods": ["Cá mát Sông Giăng nướng", "Cơm lam", "Gà đồi chấm chẩm chéo", "Mọc cua", "Rượu cần"],
+    "description": "Khu dự trữ sinh quyển miền Tây Nghệ An hoang sơ ít người biết, ngồi thuyền xuyên rừng nguyên sinh trên sông Giăng siêu mê."
+  },
+  {
+    "id": "tanang",
+    "name": "Tà Năng - Phan Dũng",
+    "province": "Lâm Đồng / Bình Thuận",
+    "region": "Tây Nguyên",
+    "lat": 11.5880,
+    "lng": 108.5320,
+    "tags": ["núi", "trekking", "cắm trại", "hoang sơ", "hẻo lánh", "mạo hiểm", "khám phá", "thiên nhiên"],
+    "best_months": [7, 8, 9, 10, 11, 12, 1, 2, 3],
+    "rainy_months": [5, 6],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 680000,
+      "balanced": 1200000,
+      "experience": 1950000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 5.5, "flight_hours": null, "road_cost_rt": 650000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 29.0, "flight_hours": 3.5, "road_cost_rt": 1750000, "flight_cost_rt": 3400000},
+      "danang": {"road_hours": 14.0, "flight_hours": 2.5, "road_cost_rt": 950000, "flight_cost_rt": 2600000}
+    },
+    "highlights": ["Đồi Lính cắm trại săn mây & Milky Way", "Cột mốc 3 tỉnh Lâm Đồng - Ninh Thuận - Bình Thuận", "Đồi cỏ xanh / cỏ cháy bất tận", "Thác Yavly", "Rừng thông Tà Năng"],
+    "signature_foods": ["BBQ cắm trại trên đồi", "Gà nướng cơm lam", "Cà phê pha phin đón bình minh"],
+    "description": "Cung đường trekking đồi cỏ đẹp nhất Việt Nam xuyên 3 tỉnh, ngủ lều giữa thiên nhiên hoàn toàn tách biệt với phố thị."
+  },
+  {
+    "id": "tadung",
+    "name": "Hồ Tà Đùng",
+    "province": "Đắk Nông",
+    "region": "Tây Nguyên",
+    "lat": 11.8620,
+    "lng": 107.9890,
+    "tags": ["núi", "chill", "hoang sơ", "hẻo lánh", "săn mây", "chụp ảnh", "thiên nhiên", "cắm trại", "chữa lành"],
+    "best_months": [10, 11, 12, 1, 2, 3, 4],
+    "rainy_months": [7, 8, 9],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 980000,
+      "experience": 1850000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 6.0, "flight_hours": null, "road_cost_rt": 600000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 27.0, "flight_hours": 4.0, "road_cost_rt": 1650000, "flight_cost_rt": 3300000},
+      "danang": {"road_hours": 12.5, "flight_hours": 3.0, "road_cost_rt": 900000, "flight_cost_rt": 2500000}
+    },
+    "highlights": ["Đi thuyền khám phá 40 đảo nhỏ Hồ Tà Đùng", "Tà Đùng Topview Homestay (hồ bơi vô cực săn mây)", "Thác Liêng Nung", "Hang động núi lửa Chư Bluk", "Cắm trại bên hồ"],
+    "signature_foods": ["Cá lăng nướng Hồ Tà Đùng", "Gà nướng cơm lam", "Canh thụt đọt mây", "Cà phê Đắk Nông"],
+    "description": "Vịnh Hạ Long của Tây Nguyên với mặt hồ xanh biếc điểm xuyết hơn 40 hòn đảo, không gian yên tĩnh cực hợp đi trốn cuối tuần."
+  },
+  {
+    "id": "pleiku",
+    "name": "Pleiku - Gia Lai (Chư Đăng Ya & Thác K50)",
+    "province": "Gia Lai",
+    "region": "Tây Nguyên",
+    "lat": 13.9833,
+    "lng": 108.0000,
+    "tags": ["núi", "thiên nhiên", "hoang sơ", "hẻo lánh", "trekking", "cà phê", "khám phá", "chụp ảnh"],
+    "best_months": [11, 12, 1, 2, 3, 4],
+    "rainy_months": [7, 8, 9],
+    "min_days": 2,
+    "recommended_days": [3, 4],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 950000,
+      "experience": 1800000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 10.5, "flight_hours": 1.1, "road_cost_rt": 800000, "flight_cost_rt": 2100000},
+      "hanoi": {"road_hours": 22.0, "flight_hours": 1.7, "road_cost_rt": 1450000, "flight_cost_rt": 2900000},
+      "danang": {"road_hours": 6.5, "flight_hours": null, "road_cost_rt": 600000, "flight_cost_rt": null}
+    },
+    "highlights": ["Núi lửa Chư Đăng Ya (hoa dã quỳ tháng 11)", "Biển Hồ T'Nưng & Hàng thông trăm tuổi", "Thác K50 (Hang Én) giữa rừng Kon Chư Răng", "Chùa Minh Thành", "Đồi chè Biển Hồ"],
+    "signature_foods": ["Phở khô Gia Lai (phở hai tô)", "Bún cua thối", "Gà nướng cơm lam", "Bò một nắng muối kiến vàng"],
+    "description": "Phố núi thanh bình với miệng núi lửa cổ rực rỡ hoa dã quỳ và thác K50 ẩn sâu trong rừng già đẹp bậc nhất Tây Nguyên."
+  },
+  {
+    "id": "cattien",
+    "name": "VQG Nam Cát Tiên",
+    "province": "Đồng Nai",
+    "region": "Đông Nam Bộ",
+    "lat": 11.4230,
+    "lng": 107.4280,
+    "tags": ["thiên nhiên", "hoang sơ", "hẻo lánh", "trekking", "nghỉ dưỡng", "gần", "chữa lành", "gia đình"],
+    "best_months": [12, 1, 2, 3, 4, 5],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 580000,
+      "balanced": 1150000,
+      "experience": 2400000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 3.4, "flight_hours": null, "road_cost_rt": 400000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 30.0, "flight_hours": 5.5, "road_cost_rt": 1800000, "flight_cost_rt": 3600000},
+      "danang": {"road_hours": 15.5, "flight_hours": 4.5, "road_cost_rt": 1050000, "flight_cost_rt": 2800000}
+    },
+    "highlights": ["Trekking Bàu Sấu (ngắm cá sấu hoang dã)", "Tour xem thú đêm (Night Safari)", "Cây Tùng cổ thụ 500 năm", "Đảo Tiên cứu hộ linh trưởng", "Eco-lodge ven sông Đồng Nai"],
+    "signature_foods": ["Canh lục bình nấu tôm", "Cá lăng sông Đồng Nai nướng", "Lẩu lá rừng", "Gà thả vườn nướng"],
+    "description": "Khu rừng nguyên sinh quý giá cách TP.HCM chỉ hơn 3 tiếng, kết hợp hoàn hảo giữa xem thú đêm, đạp xe xuyên rừng và nghỉ eco-lodge."
+  },
+  {
+    "id": "cangio",
+    "name": "Đảo Thạnh An - Cần Giờ",
+    "province": "TP. Hồ Chí Minh",
+    "region": "Đông Nam Bộ",
+    "lat": 10.5060,
+    "lng": 106.9680,
+    "tags": ["biển", "đảo", "hoang sơ", "hẻo lánh", "gần", "cuối tuần", "hải sản", "tiết kiệm", "chill"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 1,
+    "recommended_days": [1, 2],
+    "daily_cost_vnd": {
+      "budget": 420000,
+      "balanced": 750000,
+      "experience": 1500000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 1.8, "flight_hours": null, "road_cost_rt": 180000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 32.0, "flight_hours": 4.0, "road_cost_rt": 1900000, "flight_cost_rt": 3400000},
+      "danang": {"road_hours": 18.0, "flight_hours": 3.2, "road_cost_rt": 1200000, "flight_cost_rt": 2500000}
+    },
+    "highlights": ["Xã đảo Thạnh An (bờ kè đá ven biển)", "Khu du lịch sinh thái Vàm Sát (câu cá sấu, chèo thuyền rừng đước)", "Đảo Khỉ & Chiến khu Rừng Sác", "Chợ hải sản Hàng Dương"],
+    "signature_foods": ["Cơm vắt cá dứa một nắng", "Tôm tích (bề bề) cháy tỏi", "Hàu nướng mỡ hành", "Cua biển Cần Giờ", "Dừa nước mát lạnh"],
+    "description": "Xã đảo thanh bình tách biệt nhịp sống đô thị ngay tại TP.HCM, chi phí siêu rẻ, hợp đi trốn 1–2 ngày ăn hải sản và dạo bờ kè."
+  },
+  {
+    "id": "hatien",
+    "name": "Hà Tiên - Quần đảo Hải Tặc",
+    "province": "Kiên Giang",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 10.3833,
+    "lng": 104.4875,
+    "tags": ["biển", "đảo", "hoang sơ", "hẻo lánh", "văn hóa", "hải sản", "khám phá", "tiết kiệm"],
+    "best_months": [12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 520000,
+      "balanced": 920000,
+      "experience": 1750000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 7.5, "flight_hours": null, "road_cost_rt": 620000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": null, "flight_hours": 5.5, "road_cost_rt": null, "flight_cost_rt": 4000000},
+      "danang": {"road_hours": null, "flight_hours": 4.8, "road_cost_rt": null, "flight_cost_rt": 3300000}
+    },
+    "highlights": ["Quần đảo Hải Tặc (Hòn Đốc hoang sơ)", "Bãi biển Mũi Nai", "Núi Đá Dựng & Thạch Động", "Lăng Mạc Cửu", "Chùa Hang - Hòn Phụ Tử"],
+    "signature_foods": ["Bún kèn Hà Tiên", "Xôi Hà Tiên", "Gỏi cá trích", "Ốc giác trộn bắp chuối", "Cà xỉu muối"],
+    "description": "Phố biển biên giới Tây Nam đầy chất thơ cùng Quần đảo Hải Tặc hoang sơ vắng khách và ẩm thực giao thoa Việt - Khmer - Hoa."
+  },
+  {
+    "id": "honson",
+    "name": "Đảo Hòn Sơn",
+    "province": "Kiên Giang",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 9.8058,
+    "lng": 104.6336,
+    "tags": ["biển", "đảo", "hoang sơ", "hẻo lánh", "chill", "chụp ảnh", "hải sản", "tiết kiệm"],
+    "best_months": [12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 550000,
+      "balanced": 950000,
+      "experience": 1700000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 7.5, "flight_hours": null, "road_cost_rt": 850000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": null, "flight_hours": 5.5, "road_cost_rt": null, "flight_cost_rt": 4000000},
+      "danang": {"road_hours": null, "flight_hours": 4.8, "road_cost_rt": null, "flight_cost_rt": 3300000}
+    },
+    "highlights": ["Bãi Bàng (cây dừa nằm nghiêng huyền thoại)", "Đỉnh Ma Thiên Lãnh (trekking ngắm toàn đảo)", "Bãi Xếp & Bãi Giếng", "Đỉnh Ông Rồng", "Cung đường ven biển quanh đảo"],
+    "signature_foods": ["Gà hấp tỏi Hòn Sơn", "Nhum biển nướng", "Lẩu cá bớp", "Mực nướng sa tế", "Sò lông nướng mỡ hành"],
+    "description": "Hòn đảo nhỏ bình yên giữa Rạch Giá và Nam Du, nổi tiếng với bãi dừa hoang sơ và nhịp sống làng chài hiền hòa."
+  },
+  {
+    "id": "tanlap",
+    "name": "Làng nổi Tân Lập - Đồng Tháp Mười",
+    "province": "Long An",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 10.7200,
+    "lng": 105.9250,
+    "tags": ["thiên nhiên", "sông nước", "chill", "hoang sơ", "gần", "cuối tuần", "chụp ảnh", "tiết kiệm", "chữa lành"],
+    "best_months": [9, 10, 11, 12, 1, 2, 3, 4],
+    "rainy_months": [6, 7, 8],
+    "min_days": 1,
+    "recommended_days": [1, 2],
+    "daily_cost_vnd": {
+      "budget": 450000,
+      "balanced": 850000,
+      "experience": 1550000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 2.3, "flight_hours": null, "road_cost_rt": 280000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 33.0, "flight_hours": 4.5, "road_cost_rt": 1950000, "flight_cost_rt": 3500000},
+      "danang": {"road_hours": 19.0, "flight_hours": 3.8, "road_cost_rt": 1250000, "flight_cost_rt": 2750000}
+    },
+    "highlights": ["Con đường bê tông xuyên rừng tràm 5km", "Tháp quan sát toàn cảnh rừng tràm", "Đi xuồng ba lá rạch rừng", "Cầu chữ X & Đầm sen", "Cắm trại & nghỉ đêm giữa rừng"],
+    "signature_foods": ["Lẩu mắm cá linh", "Cá lóc nướng trui", "Lươn um lá nhàu", "Gỏi ngó sen tôm thịt"],
+    "description": "Khu rừng tràm cổ tích xanh mướt chỉ cách TP.HCM khoảng 2 tiếng, yên tĩnh tuyệt đối và cực kỳ hợp đi xả stress cuối tuần."
+  },
+  {
+    "id": "travinh",
+    "name": "Trà Vinh (Ao Bà Om - Biển Ba Động)",
+    "province": "Trà Vinh",
+    "region": "Đồng bằng sông Cửu Long",
+    "lat": 9.9347,
+    "lng": 106.3453,
+    "tags": ["văn hóa", "sông nước", "yên bình", "hoang sơ", "ẩm thực", "chụp ảnh", "tiết kiệm"],
+    "best_months": [11, 12, 1, 2, 3, 4, 5],
+    "rainy_months": [7, 8, 9, 10],
+    "min_days": 2,
+    "recommended_days": [2, 3],
+    "daily_cost_vnd": {
+      "budget": 460000,
+      "balanced": 820000,
+      "experience": 1500000
+    },
+    "transport_from": {
+      "hcm": {"road_hours": 3.3, "flight_hours": null, "road_cost_rt": 360000, "flight_cost_rt": null},
+      "hanoi": {"road_hours": 34.0, "flight_hours": 5.5, "road_cost_rt": 2000000, "flight_cost_rt": 3650000},
+      "danang": {"road_hours": 20.0, "flight_hours": 4.8, "road_cost_rt": 1300000, "flight_cost_rt": 2900000}
+    },
+    "highlights": ["Ao Bà Om & rừng cây dầu cổ thụ", "Chùa Âng & Chùa Hang (kiến trúc Khmer)", "Cù lao Tân Quy (vườn măng cụt)", "Biển Ba Động", "Rừng đước Long Khánh"],
+    "signature_foods": ["Bún nước lèo Trà Vinh", "Bánh tét Trà Cuôn", "Dừa sáp Cầu Kè", "Chù ụ rang me", "Bún suông"],
+    "description": "Thành phố xanh rợp bóng cây cổ thụ với hơn 140 ngôi chùa Khmer tuyệt đẹp, nhịp sống chậm rãi và đặc sản dừa sáp trứ danh."
+  }
+]
+
