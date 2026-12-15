@@ -114,11 +114,10 @@ export const Navbar: React.FC = () => {
         onFocus={isHome ? showHomeNav : undefined}
         className={
           isHome
-            ? `fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
-                isVisible
-                  ? "translate-y-0 opacity-100"
-                  : "-translate-y-full opacity-0 pointer-events-none"
-              }`
+            ? `fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${isVisible
+              ? "translate-y-0 opacity-100"
+              : "-translate-y-full opacity-0 pointer-events-none"
+            }`
             : "sticky top-0 z-40"
         }
       >
@@ -131,7 +130,7 @@ export const Navbar: React.FC = () => {
             <img
               src="/images/logo.png"
               alt="TripMate Vietnam"
-              className="h-9 w-9 rounded-xl border border-white/25 object-cover shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5"
+              className="h-9 w-9 rounded-full border border-white/30 object-cover shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5"
             />
             <div className="leading-none">
               <span className="block font-display text-lg font-bold tracking-tight text-white">
@@ -153,10 +152,9 @@ export const Navbar: React.FC = () => {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `relative py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "font-semibold text-white after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-white"
-                      : "text-white/80 hover:text-white"
+                  `relative py-2 text-sm font-medium transition-colors ${isActive
+                    ? "font-semibold text-white after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-white"
+                    : "text-white/80 hover:text-white"
                   }`
                 }
               >
@@ -175,22 +173,20 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLang("vi")}
-                className={`rounded-full px-2.5 py-1 transition ${
-                  lang === "vi"
-                    ? "bg-cream-50 text-forest-950 shadow-sm"
-                    : "text-white/80 hover:text-white"
-                }`}
+                className={`rounded-full px-2.5 py-1 transition ${lang === "vi"
+                  ? "bg-cream-50 text-forest-950 shadow-sm"
+                  : "text-white/80 hover:text-white"
+                  }`}
               >
                 VI
               </button>
               <button
                 type="button"
                 onClick={() => setLang("en")}
-                className={`rounded-full px-2.5 py-1 transition ${
-                  lang === "en"
-                    ? "bg-cream-50 text-forest-950 shadow-sm"
-                    : "text-white/80 hover:text-white"
-                }`}
+                className={`rounded-full px-2.5 py-1 transition ${lang === "en"
+                  ? "bg-cream-50 text-forest-950 shadow-sm"
+                  : "text-white/80 hover:text-white"
+                  }`}
               >
                 EN
               </button>
@@ -257,10 +253,9 @@ export const Navbar: React.FC = () => {
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `block rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                    isActive
-                      ? "bg-white/15 text-white"
-                      : "text-white/80 hover:bg-white/10 hover:text-white"
+                  `block rounded-xl px-4 py-3 text-sm font-semibold transition ${isActive
+                    ? "bg-white/15 text-white"
+                    : "text-white/80 hover:bg-white/10 hover:text-white"
                   }`
                 }
               >
@@ -277,18 +272,16 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setLang("vi")}
-                  className={`rounded-full px-3 py-1 transition ${
-                    lang === "vi" ? "bg-cream-50 text-forest-950" : "text-white/80"
-                  }`}
+                  className={`rounded-full px-3 py-1 transition ${lang === "vi" ? "bg-cream-50 text-forest-950" : "text-white/80"
+                    }`}
                 >
                   VI
                 </button>
                 <button
                   type="button"
                   onClick={() => setLang("en")}
-                  className={`rounded-full px-3 py-1 transition ${
-                    lang === "en" ? "bg-cream-50 text-forest-950" : "text-white/80"
-                  }`}
+                  className={`rounded-full px-3 py-1 transition ${lang === "en" ? "bg-cream-50 text-forest-950" : "text-white/80"
+                    }`}
                 >
                   EN
                 </button>

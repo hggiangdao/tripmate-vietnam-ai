@@ -76,7 +76,7 @@ export const AuthModal: React.FC = () => {
           <img
             src="/images/logo.png"
             alt="TripMate Vietnam"
-            className="h-9 w-9 rounded-xl object-cover shadow-sm"
+            className="h-9 w-9 rounded-full object-cover shadow-sm"
           />
           <span className="font-display font-bold text-forest-950">
             {t("TripMate Việt Nam", "TripMate Vietnam")}
