@@ -392,8 +392,18 @@ def recommender_agent(state: TripState) -> TripState:
         for t in tiers
     ]
 
+    if state.language == "en":
+        en_tier_labels = {
+            "budget": "Budget Package",
+            "balanced": "Balanced Package",
+            "experience": "Experience Package",
+        }
+        for p in packages:
+            p.tier_label = en_tier_labels.get(p.tier, p.tier_label)
+
     # PackageComparisonFormatterSkill: gọi LLM làm mượt phần lý do, ưu/nhược điểm & lời dẫn
     prompt_payload = {
+        "language": state.language,
         "user_requirements": req.model_dump(),
         "filtered_out_destinations": [f.model_dump() for f in state.filtered_out],
         "packages_computed": [
@@ -415,15 +425,27 @@ def recommender_agent(state: TripState) -> TripState:
         ],
     }
 
-    intro_message = (
-        f"Mình đã sàng lọc kho điểm đến Việt Nam kèm kiểm tra thời tiết (Open-Meteo) và khoảng cách (OSRM) "
-        f"từ **{origin_info['name']}** cho lịch **{duration} ngày**, **{travelers} người** "
-        f"(ngân sách **{_format_vnd_short(budget_vnd)}**). Dưới đây là **3 phương án** để bạn so sánh và chọn:"
-    )
+    if state.language == "en":
+        intro_message = (
+            f"I've screened our 65 Vietnam destinations with live weather forecasts and travel distances "
+            f"from **{origin_info['name']}** for **{duration} days**, **{travelers} travelers** "
+            f"(budget **{_format_vnd_short(budget_vnd)}**). Compare these **3 tailored packages** and pick one:"
+        )
+        rec_sys_prompt = (
+            RECOMMENDER_SYSTEM_PROMPT
+            + "\n\nIMPORTANT: The user's language is ENGLISH. Write `intro_message`, `tagline`, `reason`, `pros`, and `cons` ENTIRELY in natural, concise ENGLISH."
+        )
+    else:
+        intro_message = (
+            f"Mình đã sàng lọc kho điểm đến Việt Nam kèm kiểm tra thời tiết (Open-Meteo) và khoảng cách (OSRM) "
+            f"từ **{origin_info['name']}** cho lịch **{duration} ngày**, **{travelers} người** "
+            f"(ngân sách **{_format_vnd_short(budget_vnd)}**). Dưới đây là **3 phương án** để bạn so sánh và chọn:"
+        )
+        rec_sys_prompt = RECOMMENDER_SYSTEM_PROMPT
 
     try:
         llm_out = chat_json(
-            RECOMMENDER_SYSTEM_PROMPT,
+            rec_sys_prompt,
             json.dumps(prompt_payload, ensure_ascii=False, indent=2),
             temperature=0.35,
         )

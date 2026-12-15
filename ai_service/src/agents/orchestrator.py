@@ -262,8 +262,15 @@ def orchestrator_agent(state: TripState) -> TripState:
         indent=2,
     )
 
+    orch_system_prompt = ORCHESTRATOR_SYSTEM_PROMPT
+    if state.language == "en":
+        orch_system_prompt += (
+            "\n\nIMPORTANT: The user's interface language is ENGLISH. "
+            "Understand both English and Vietnamese inputs, and ALWAYS write `follow_up_reply` in clear, natural ENGLISH."
+        )
+
     try:
-        parsed = chat_json(ORCHESTRATOR_SYSTEM_PROMPT, user_prompt, temperature=0.15)
+        parsed = chat_json(orch_system_prompt, user_prompt, temperature=0.15)
     except Exception as exc:
         print(f"[Orchestrator] LLM fallback active: {exc}", flush=True)
         parsed = {}
@@ -394,14 +401,24 @@ def orchestrator_agent(state: TripState) -> TripState:
     if intent == "general_chat" and state.stage == "collecting_info" and not any(
         [req.origin, req.duration_days, req.budget_vnd, req.interests]
     ):
-        state.assistant_reply = parsed.get("follow_up_reply") or (
-            "Chào bạn! Mình là **TripMate Vietnam AI** — trợ lý tư vấn và lập kế hoạch du lịch nội địa Việt Nam.\n\n"
-            "Kể cả khi bạn **chưa biết đi đâu**, chỉ cần cho mình biết:\n"
-            "- **Điểm xuất phát** (TP.HCM, Hà Nội, Đà Nẵng...)\n"
-            "- **Số ngày đi** & **ngân sách dự kiến**\n"
-            "- **Số người** & **sở thích** (biển, núi, chill, ăn ngon...)\n\n"
-            "Mình sẽ lọc thời tiết & khoảng cách thực tế, đề xuất **3 gói Tiết kiệm – Cân bằng – Trải nghiệm** để bạn chọn!"
+        default_greeting = (
+            "Hi! I'm **TripMate Vietnam AI** — your personal Vietnam travel advisor.\n\n"
+            "Even if you **haven't chosen a destination yet**, just share:\n"
+            "- **Departure city** (Ho Chi Minh City, Hanoi, Da Nang...)\n"
+            "- **Trip duration** & **estimated budget (VND)**\n"
+            "- **Number of travelers** & **travel style** (beach, mountains, food, chill...)\n\n"
+            "I'll check live weather & travel times and craft **3 packages (Budget – Balanced – Experience)** for you!"
+            if state.language == "en"
+            else (
+                "Chào bạn! Mình là **TripMate Vietnam AI** — trợ lý tư vấn và lập kế hoạch du lịch nội địa Việt Nam.\n\n"
+                "Kể cả khi bạn **chưa biết đi đâu**, chỉ cần cho mình biết:\n"
+                "- **Điểm xuất phát** (TP.HCM, Hà Nội, Đà Nẵng...)\n"
+                "- **Số ngày đi** & **ngân sách dự kiến**\n"
+                "- **Số người** & **sở thích** (biển, núi, chill, ăn ngon...)\n\n"
+                "Mình sẽ lọc thời tiết & khoảng cách thực tế, đề xuất **3 gói Tiết kiệm – Cân bằng – Trải nghiệm** để bạn chọn!"
+            )
         )
+        state.assistant_reply = parsed.get("follow_up_reply") or default_greeting
         return state
 
     if intent == "ask_question":
@@ -410,14 +427,22 @@ def orchestrator_agent(state: TripState) -> TripState:
         if not reply:
             from src.core.llm import chat_text
             try:
-                reply = chat_text(
-                    system_prompt=(
+                ask_sys = (
+                    "You are a practical, concise Vietnam travel specialist. "
+                    "Answer the user's question directly in natural ENGLISH based on the current trip context "
+                    "(compare travel time, cost, and pros/cons clearly). "
+                    "End by asking whether they want to keep the current packages, switch transport, or change destinations."
+                    if state.language == "en"
+                    else (
                         "Bạn là chuyên gia tư vấn du lịch Việt Nam thực tế, ngắn gọn và trung thực. "
                         "Hãy trả lời trực tiếp câu hỏi của khách dựa trên ngữ cảnh chuyến đi hiện tại "
                         "(so sánh rõ thời gian, chi phí, ưu/nhược điểm; ví dụ tàu hỏa Bắc-Nam từ Sài Gòn ra Hà Nội mất 32-36h/chiều "
                         "nên không hợp chuyến ngắn 4-5 ngày, nhưng có thể kết hợp bay SGN-HAN rồi đi tàu đêm Hà Nội - Lào Cai rất thú vị). "
                         "Cuối câu hỏi lại khách có muốn giữ gói hiện tại, đổi phương tiện, hay đổi điểm đến không."
-                    ),
+                    )
+                )
+                reply = chat_text(
+                    system_prompt=ask_sys,
                     user_prompt=json.dumps(
                         {
                             "requirements": state.requirements.model_dump(),

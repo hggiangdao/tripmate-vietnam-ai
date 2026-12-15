@@ -46,6 +46,7 @@ class ChatRequest(BaseModel):
     message: str = ""
     thread_id: Optional[str] = None
     selected_package_tier: Optional[Literal["budget", "balanced", "experience"]] = None
+    language: Literal["vi", "en"] = "vi"
 
 
 class ResetRequest(BaseModel):
@@ -75,6 +76,7 @@ async def chat_endpoint(request_data: ChatRequest):
             user_input=msg,
             thread_id=request_data.thread_id,
             selected_package_tier=request_data.selected_package_tier,
+            language=request_data.language,
         )
         return JSONResponse(content={"success": True, **result})
     except Exception as exc:

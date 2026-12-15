@@ -120,6 +120,7 @@ class ChatMessage(BaseModel):
 
 class TripState(BaseModel):
     thread_id: str
+    language: Literal["vi", "en"] = "vi"
     stage: Literal[
         "collecting_info",
         "awaiting_package_choice",

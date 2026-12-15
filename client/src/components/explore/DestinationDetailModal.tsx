@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight, Calendar, Compass, Heart, MapPin, Utensils, X } from "lucide-react";
 import type { DestinationDTO } from "../../types/api";
+import { useLanguage } from "../../context/LanguageContext";
 import { formatVND } from "../../utils/format";
 import { DestinationGalleryCarousel } from "../common/DestinationGalleryCarousel";
 
@@ -17,6 +18,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
   onToggleFavorite,
   onPlanWithAI,
 }) => {
+  const { t } = useLanguage();
   if (!destination) return null;
 
   return (
@@ -92,25 +94,25 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
           {/* Hairline 3-tier reference daily costs */}
           <div className="border-y border-cream-200 py-4">
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">
-              Chi phí tham khảo / người / ngày
+              {t("Chi phí tham khảo / người / ngày", "Estimated daily cost / person")}
             </h3>
             <div className="grid grid-cols-3 divide-x divide-cream-200">
               <div className="pr-3">
-                <span className="block text-xs text-ink-600">Tiết kiệm</span>
+                <span className="block text-xs text-ink-600">{t("Tiết kiệm", "Budget")}</span>
                 <strong className="mt-0.5 block text-base font-bold tabular-nums text-forest-950">
                   {formatVND(destination.dailyCostVnd.budget)}
                 </strong>
               </div>
               <div className="px-3">
                 <span className="block text-xs font-semibold text-forest-800">
-                  Cân bằng
+                  {t("Cân bằng", "Balanced")}
                 </span>
                 <strong className="mt-0.5 block text-base font-bold tabular-nums text-forest-950">
                   {formatVND(destination.dailyCostVnd.balanced)}
                 </strong>
               </div>
               <div className="pl-3">
-                <span className="block text-xs text-terracotta-700">Trải nghiệm</span>
+                <span className="block text-xs text-terracotta-700">{t("Trải nghiệm", "Experience")}</span>
                 <strong className="mt-0.5 block text-base font-bold tabular-nums text-forest-950">
                   {formatVND(destination.dailyCostVnd.experience)}
                 </strong>
@@ -122,7 +124,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
             <div>
               <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-bold text-forest-950">
                 <Compass className="h-4 w-4 text-forest-700" />
-                Điểm nổi bật
+                {t("Điểm nổi bật", "Top Highlights")}
               </h3>
               <ul className="space-y-1.5 text-sm text-ink-600">
                 {destination.highlights.map((h) => (
@@ -137,7 +139,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
             <div>
               <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-bold text-forest-950">
                 <Utensils className="h-4 w-4 text-terracotta-600" />
-                Đặc sản nên thử
+                {t("Đặc sản nên thử", "Must-Try Local Food")}
               </h3>
               <ul className="space-y-1.5 text-sm text-ink-600">
                 {destination.signatureFoods.map((f) => (
@@ -153,11 +155,13 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
           <div className="flex flex-wrap items-center gap-5 text-xs text-ink-600">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-forest-700" />
-              <strong>Mùa đẹp:</strong> Tháng {destination.bestMonths.join(", ")}
+              <strong>{t("Mùa đẹp:", "Best months:")}</strong>{" "}
+              {t(`Tháng ${destination.bestMonths.join(", ")}`, `Months ${destination.bestMonths.join(", ")}`)}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-4 w-4 text-terracotta-600" />
-              <strong>Nên đi:</strong> {destination.recommendedDays.join("–")} ngày
+              <strong>{t("Nên đi:", "Recommended:")}</strong>{" "}
+              {destination.recommendedDays.join("–")} {t("ngày", "days")}
             </span>
           </div>
 
@@ -168,7 +172,10 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
               onClick={() => onPlanWithAI(destination)}
               className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:bg-forest-800 active:scale-[0.98]"
             >
-              Lên lịch trình đi {destination.name} với AI
+              {t(
+                `Lên lịch trình đi ${destination.name} với AI`,
+                `Plan ${destination.name} trip with AI`
+              )}
               <ArrowRight className="h-4 w-4" />
             </button>
             <button
@@ -181,7 +188,9 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
               }`}
             >
               <Heart className={`h-4 w-4 ${destination.isFavorite ? "fill-current" : ""}`} />
-              {destination.isFavorite ? "Đã yêu thích" : "Lưu yêu thích"}
+              {destination.isFavorite
+                ? t("Đã yêu thích", "Favorited")
+                : t("Lưu yêu thích", "Save favorite")}
             </button>
           </div>
         </div>

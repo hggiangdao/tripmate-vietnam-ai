@@ -9,6 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { tripsApi } from "../api/endpoints";
+import { useLanguage } from "../context/LanguageContext";
 import { AtmosphericBackdrop } from "../components/common/AtmosphericBackdrop";
 import { DestinationGalleryCarousel } from "../components/common/DestinationGalleryCarousel";
 import type { TripDTO } from "../types/api";
@@ -23,6 +24,7 @@ import {
 
 export const SharedTripPage: React.FC = () => {
   const { shareSlug } = useParams<{ shareSlug: string }>();
+  const { t } = useLanguage();
   const [trip, setTrip] = useState<TripDTO | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -146,7 +148,7 @@ export const SharedTripPage: React.FC = () => {
             />
             <div className="pointer-events-none absolute bottom-6 left-6 right-6 z-10 text-white">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EFECE6]">
-                Lịch trình chia sẻ từ TripMate Vietnam
+                {t("Lịch trình chia sẻ từ TripMate Vietnam", "Shared itinerary from TripMate Vietnam")}
               </p>
               <h1
                 className="mt-1.5 font-display text-3xl font-bold sm:text-4xl"

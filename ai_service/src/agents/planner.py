@@ -90,14 +90,26 @@ def planner_agent(state: TripState) -> TripState:
         "all_modifications_so_far": state.modification_history,
     }
 
+    planner_sys_prompt = PLANNER_SYSTEM_PROMPT
+    if state.language == "en":
+        planner_sys_prompt += (
+            "\n\nIMPORTANT: The user's language is ENGLISH. Write the ENTIRE Markdown itinerary, "
+            "all section titles (Overview & Weather, Transport & Stays, Day 1 / Day 2... with Morning / Lunch / Afternoon / Evening, "
+            "Itemized Budget Table, and Tips) in clear, natural ENGLISH. Keep prices in VND (e.g., 1,200,000 VND)."
+        )
+
     user_prompt = (
-        "Hãy tạo (hoặc cập nhật) lịch trình du lịch chi tiết dựa trên dữ liệu chuẩn sau:\n\n"
+        (
+            "Create (or update) a detailed Vietnam travel itinerary in ENGLISH based on this verified data:\n\n"
+            if state.language == "en"
+            else "Hãy tạo (hoặc cập nhật) lịch trình du lịch chi tiết dựa trên dữ liệu chuẩn sau:\n\n"
+        )
         + json.dumps(payload, ensure_ascii=False, indent=2)
     )
 
     try:
         itinerary_md = chat_text(
-            system_prompt=PLANNER_SYSTEM_PROMPT,
+            system_prompt=planner_sys_prompt,
             user_prompt=user_prompt,
             temperature=0.35,
             max_tokens=3600,

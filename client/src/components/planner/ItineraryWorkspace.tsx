@@ -17,6 +17,7 @@ import {
   Wallet,
 } from "lucide-react";
 import type { TravelPackageDTO } from "../../types/api";
+import { useLanguage } from "../../context/LanguageContext";
 import {
   exportItineraryToPrint,
   formatVND,
@@ -40,11 +41,18 @@ interface ItineraryWorkspaceProps {
   onRequestAuthToSave: () => void;
 }
 
-const QUICK_REFINEMENTS = [
+const QUICK_REFINEMENTS_VI = [
   "Giảm tổng ngân sách khoảng 15% nhưng vẫn giữ trải nghiệm đẹp",
   "Đổi nhịp độ lịch trình nhẹ nhàng hơn, nhiều thời gian nghỉ dưỡng",
   "Gợi ý thêm phương án đi tàu hỏa hoặc xe giường nằm để so sánh",
   "Bổ sung thêm quán ăn đặc sản địa phương giá bình dân",
+];
+
+const QUICK_REFINEMENTS_EN = [
+  "Reduce total budget by ~15% while keeping great experiences",
+  "Make the itinerary more relaxed with extra rest time",
+  "Compare train or sleeper bus options alongside flights",
+  "Add more authentic, budget-friendly local food spots",
 ];
 
 export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
@@ -60,6 +68,8 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
   onQuickRefine,
   onRequestAuthToSave,
 }) => {
+  const { isEn, t } = useLanguage();
+  const quickRefinements = isEn ? QUICK_REFINEMENTS_EN : QUICK_REFINEMENTS_VI;
   const [viewMode, setViewMode] = useState<"ai" | "manual">(
     preferManualItinerary && manualItineraryMarkdown ? "manual" : "ai"
   );
@@ -147,7 +157,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center rounded-full bg-forest-100 px-3 py-1 text-xs font-semibold text-forest-900">
-                {selectedPackage?.tier_label ?? "Lịch trình chi tiết"}
+                {selectedPackage?.tier_label ?? t("Lịch trình chi tiết", "Detailed itinerary")}
               </span>
               {selectedPackage?.weather_badge && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-600">
@@ -158,8 +168,11 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
             </div>
             <h2 className="mt-2.5 font-display text-2xl font-bold text-forest-950">
               {selectedPackage
-                ? `Kế hoạch du lịch ${selectedPackage.destination_name}`
-                : "Lịch trình du lịch chi tiết"}
+                ? t(
+                    `Kế hoạch du lịch ${selectedPackage.destination_name}`,
+                    `${selectedPackage.destination_name} Travel Plan`
+                  )
+                : t("Lịch trình du lịch chi tiết", "Detailed Travel Itinerary")}
             </h2>
             {selectedPackage && (
               <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-ink-600">
@@ -187,7 +200,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
-              {copied ? "Đã chép" : "Sao chép"}
+              {copied ? t("Đã chép", "Copied") : t("Sao chép", "Copy")}
             </button>
             <button
               type="button"
@@ -195,7 +208,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
               className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-cream-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-900 transition hover:border-forest-900"
             >
               <Printer className="h-3.5 w-3.5" />
-              In / PDF
+              {t("In / PDF", "Print / PDF")}
             </button>
             {isAuthenticated && tripId ? (
               <Link
@@ -203,7 +216,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-forest-900 px-4 py-1.5 text-xs font-semibold text-cream-50 transition hover:bg-forest-800"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                Checklist &amp; Chi tiêu
+                {t("Checklist & Chi tiêu", "Checklist & Expenses")}
               </Link>
             ) : (
               <button
@@ -212,7 +225,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-terracotta-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-terracotta-700"
               >
                 <BookmarkCheck className="h-3.5 w-3.5" />
-                Lưu chuyến đi này
+                {t("Lưu chuyến đi này", "Save this trip")}
               </button>
             )}
           </div>
@@ -224,12 +237,14 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-400">
                 <Wallet className="h-3.5 w-3.5 text-terracotta-600" />
-                Dự trù chi phí theo hạng mục
+                {t("Dự trù chi phí theo hạng mục", "Itemized budget estimate")}
               </span>
               <span className="text-sm font-bold tabular-nums text-forest-950">
-                Tổng ước tính: {formatVND(selectedPackage.estimated_total_vnd)}{" "}
+                {t("Tổng ước tính:", "Estimated total:")}{" "}
+                {formatVND(selectedPackage.estimated_total_vnd)}{" "}
                 <span className="text-xs font-normal text-ink-600">
-                  (Khoảng {formatVND(selectedPackage.per_person_vnd)} / người)
+                  ({t("Khoảng", "About")} {formatVND(selectedPackage.per_person_vnd)}{" "}
+                  {t("/ người", "/ person")})
                 </span>
               </span>
             </div>
@@ -273,7 +288,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
               }`}
             >
               <FileText className="h-3.5 w-3.5 text-terracotta-600" />
-              Bản AI đề xuất
+              {t("Bản AI đề xuất", "AI Draft")}
             </button>
             <button
               type="button"
@@ -290,10 +305,10 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
               }`}
             >
               <Edit3 className="h-3.5 w-3.5 text-forest-700" />
-              Tự chỉnh sửa tay
+              {t("Tự chỉnh sửa tay", "Manual Edit")}
               {preferManual && (
                 <span className="rounded-full bg-forest-100 px-2 py-0.5 text-[10px] text-forest-900">
-                  Đang ưu tiên
+                  {t("Đang ưu tiên", "Preferred")}
                 </span>
               )}
             </button>
@@ -311,7 +326,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
                 ) : (
                   <Eye className="h-3.5 w-3.5" />
                 )}
-                {previewManual ? "Quay lại sửa" : "Xem trước"}
+                {previewManual ? t("Quay lại sửa", "Back to edit") : t("Xem trước", "Preview")}
               </button>
               <button
                 type="button"
@@ -320,7 +335,7 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-full bg-forest-900 px-4 py-1.5 text-xs font-semibold text-cream-50 hover:bg-forest-800 disabled:opacity-60"
               >
                 <Save className="h-3.5 w-3.5" />
-                {savingManual ? "Đang lưu..." : "Lưu bản tự sửa"}
+                {savingManual ? t("Đang lưu...", "Saving...") : t("Lưu bản tự sửa", "Save manual edits")}
               </button>
             </div>
           )}
@@ -331,7 +346,10 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-forest-950">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-forest-700" />
-                Bản chỉnh sửa tay được lưu tách biệt khỏi dữ liệu AI — khi bạn nhắn AI điều chỉnh sau này, nội dung bạn tự viết sẽ không bị ghi đè.
+                {t(
+                  "Bản chỉnh sửa tay được lưu tách biệt khỏi dữ liệu AI — khi bạn nhắn AI điều chỉnh sau này, nội dung bạn tự viết sẽ không bị ghi đè.",
+                  "Manual edits are stored separately from AI drafts — future AI revisions will never overwrite your custom notes."
+                )}
               </span>
               <label className="inline-flex cursor-pointer items-center gap-2 font-semibold">
                 <input
@@ -340,12 +358,12 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
                   onChange={(e) => setPreferManual(e.target.checked)}
                   className="h-4 w-4 rounded border-cream-300 text-forest-900 focus:ring-forest-900"
                 />
-                Ưu tiên hiển thị bản này khi chia sẻ
+                {t("Ưu tiên hiển thị bản này khi chia sẻ", "Show this version on public share links")}
               </label>
             </div>
             {savedNotice && (
               <p className="mt-2 text-xs font-semibold text-forest-800">
-                Đã lưu bản chỉnh sửa tay thành công!
+                {t("Đã lưu bản chỉnh sửa tay thành công!", "Manual edits saved successfully!")}
               </p>
             )}
           </div>
@@ -372,10 +390,10 @@ export const ItineraryWorkspace: React.FC<ItineraryWorkspaceProps> = ({
       {/* Frosted Glass Quick Refinement Chips */}
       <div className="pt-1">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#DFD9CE]">
-          Gợi ý chỉnh nhanh lịch trình
+          {t("Gợi ý chỉnh nhanh lịch trình", "Quick refinement ideas")}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
-          {QUICK_REFINEMENTS.map((text) => (
+          {quickRefinements.map((text) => (
             <button
               key={text}
               type="button"

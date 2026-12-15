@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import { Compass, Loader2, X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { extractErrorMessage } from "../../utils/format";
 
 export const AuthModal: React.FC = () => {
   const { authModal, closeAuthModal, openAuthModal, login, register } = useAuth();
+  const { t } = useLanguage();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,7 +39,10 @@ export const AuthModal: React.FC = () => {
       setError(
         extractErrorMessage(
           err,
-          "Không thể xác thực tài khoản, vui lòng kiểm tra lại."
+          t(
+            "Không thể xác thực tài khoản, vui lòng kiểm tra lại.",
+            "Authentication failed. Please check your credentials."
+          )
         )
       );
     } finally {
@@ -68,18 +73,20 @@ export const AuthModal: React.FC = () => {
         </button>
 
         <div className="mb-5 flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest-900 text-cream-50">
-            <Compass className="h-5 w-5" />
-          </span>
+          <img
+            src="/images/logo.png"
+            alt="TripMate Vietnam"
+            className="h-9 w-9 rounded-xl object-cover shadow-sm"
+          />
           <span className="font-display font-bold text-forest-950">
-            TripMate Việt Nam
+            {t("TripMate Việt Nam", "TripMate Vietnam")}
           </span>
         </div>
 
         {/* 2 Tabs: Đăng nhập | Đăng ký */}
         <div
           role="tablist"
-          aria-label="Chọn chế độ tài khoản"
+          aria-label={t("Chọn chế độ tài khoản", "Account mode")}
           className="mb-5 grid grid-cols-2 border-b border-cream-200"
         >
           <button
@@ -93,7 +100,7 @@ export const AuthModal: React.FC = () => {
                 : "border-transparent text-ink-600 hover:text-forest-900"
             }`}
           >
-            Đăng nhập
+            {t("Đăng nhập", "Sign in")}
           </button>
           <button
             type="button"
@@ -106,7 +113,7 @@ export const AuthModal: React.FC = () => {
                 : "border-transparent text-ink-600 hover:text-forest-900"
             }`}
           >
-            Đăng ký
+            {t("Đăng ký", "Sign up")}
           </button>
         </div>
 
@@ -114,13 +121,21 @@ export const AuthModal: React.FC = () => {
           id="auth-modal-title"
           className="mb-1.5 font-display text-2xl font-bold text-forest-950"
         >
-          {isRegister ? "Tạo tài khoản mới" : "Chào mừng quay trở lại"}
+          {isRegister
+            ? t("Tạo tài khoản mới", "Create a new account")
+            : t("Chào mừng quay trở lại", "Welcome back")}
         </h2>
         <p className="mb-5 text-sm text-ink-600">
           {authModal.reason ||
             (isRegister
-              ? "Lưu lịch trình, checklist hành lý và hồ sơ du lịch cá nhân của riêng bạn."
-              : "Đăng nhập để tiếp tục quản lý các chuyến đi và điểm đến yêu thích.")}
+              ? t(
+                  "Lưu lịch trình, checklist hành lý và hồ sơ du lịch cá nhân của riêng bạn.",
+                  "Save itineraries, packing checklists, and your personal travel profile."
+                )
+              : t(
+                  "Đăng nhập để tiếp tục quản lý các chuyến đi và điểm đến yêu thích.",
+                  "Sign in to manage your saved trips and favorite destinations."
+                ))}
         </p>
 
         {error && (
@@ -136,7 +151,7 @@ export const AuthModal: React.FC = () => {
                 htmlFor="auth-fullname"
                 className="mb-1.5 block text-xs font-semibold text-ink-600"
               >
-                Họ và tên
+                {t("Họ và tên", "Full name")}
               </label>
               <input
                 id="auth-fullname"
@@ -145,7 +160,7 @@ export const AuthModal: React.FC = () => {
                 minLength={2}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Nguyễn Minh"
+                placeholder={t("Nguyễn Minh", "Alex Nguyen")}
                 className="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 focus:border-forest-900 focus:outline-none"
               />
             </div>
@@ -156,7 +171,7 @@ export const AuthModal: React.FC = () => {
               htmlFor="auth-email"
               className="mb-1.5 block text-xs font-semibold text-ink-600"
             >
-              Địa chỉ email
+              {t("Địa chỉ email", "Email address")}
             </label>
             <input
               id="auth-email"
@@ -164,7 +179,7 @@ export const AuthModal: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="ban@example.com"
+              placeholder={t("ban@example.com", "you@example.com")}
               className="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 focus:border-forest-900 focus:outline-none"
             />
           </div>
@@ -174,7 +189,7 @@ export const AuthModal: React.FC = () => {
               htmlFor="auth-password"
               className="mb-1.5 block text-xs font-semibold text-ink-600"
             >
-              Mật khẩu
+              {t("Mật khẩu", "Password")}
             </label>
             <input
               id="auth-password"
@@ -183,7 +198,7 @@ export const AuthModal: React.FC = () => {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Tối thiểu 6 ký tự"
+              placeholder={t("Tối thiểu 6 ký tự", "At least 6 characters")}
               className="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 focus:border-forest-900 focus:outline-none"
             />
           </div>
@@ -194,7 +209,9 @@ export const AuthModal: React.FC = () => {
             className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-forest-900 py-3 text-sm font-semibold text-cream-50 transition-all hover:bg-forest-800 active:scale-[0.98] disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-            {isRegister ? "Đăng ký & Lưu phiên hiện tại" : "Đăng nhập ngay"}
+            {isRegister
+              ? t("Đăng ký & Lưu phiên hiện tại", "Sign up & Save session")
+              : t("Đăng nhập ngay", "Sign in now")}
           </button>
         </form>
       </div>

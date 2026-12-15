@@ -80,6 +80,7 @@ export interface AIServiceChatRequest {
   message: string;
   thread_id?: string | null;
   selected_package_tier?: PackageTier | null;
+  language?: "vi" | "en";
 }
 
 export interface AIServiceChatResponse {

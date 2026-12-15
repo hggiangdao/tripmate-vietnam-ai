@@ -64,6 +64,7 @@ def run_travel_chat(
     user_input: str = "",
     thread_id: Optional[str] = None,
     selected_package_tier: Optional[Literal["budget", "balanced", "experience"]] = None,
+    language: Literal["vi", "en"] = "vi",
 ) -> dict[str, Any]:
     """
     Điểm gọi chính cho FastAPI & CLI:
@@ -74,15 +75,23 @@ def run_travel_chat(
     if not thread_id:
         thread_id = f"vn_{uuid.uuid4().hex[:10]}"
 
-    state = checkpointer.load(thread_id) or TripState(thread_id=thread_id)
+    state = checkpointer.load(thread_id) or TripState(thread_id=thread_id, language=language)
+    state.language = language
 
     display_user_msg = user_input.strip()
     if selected_package_tier and not display_user_msg:
         chosen = next((p for p in state.packages if p.tier == selected_package_tier), None)
         if chosen:
-            display_user_msg = f"Mình chọn **{chosen.tier_label} — {chosen.destination_name}**!"
+            if language == "en":
+                display_user_msg = f"I choose **{chosen.tier_label} — {chosen.destination_name}**!"
+            else:
+                display_user_msg = f"Mình chọn **{chosen.tier_label} — {chosen.destination_name}**!"
         else:
-            display_user_msg = f"Mình chọn gói {selected_package_tier}."
+            display_user_msg = (
+                f"I choose the {selected_package_tier} package."
+                if language == "en"
+                else f"Mình chọn gói {selected_package_tier}."
+            )
         state.selected_package_tier = selected_package_tier
         state.latest_user_message = f"__SELECT_TIER__:{selected_package_tier}"
     else:

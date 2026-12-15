@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Compass, Heart, RotateCcw } from "lucide-react";
 import type { DestinationDTO } from "../../types/api";
+import { useLanguage } from "../../context/LanguageContext";
 import { formatVNDShort } from "../../utils/format";
 import { DestinationGalleryCarousel } from "../common/DestinationGalleryCarousel";
 
@@ -21,6 +22,7 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
   onToggleFavorite,
   onPlanWithAI,
 }) => {
+  const { t } = useLanguage();
   const [flipped, setFlipped] = useState(false);
   const [hovering, setHovering] = useState(false);
   const hoverTimerRef = useRef<number | null>(null);
@@ -181,7 +183,7 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
             <p className="text-[11px] font-medium tracking-wide text-[#E7E2D8]">
               {destination.province}
               <span className="mx-1.5 opacity-60">•</span>
-              {destination.recommendedDays.join("–")} ngày
+              {destination.recommendedDays.join("–")} {t("ngày", "days")}
             </p>
             <div className="mt-0.5 flex items-end justify-between gap-2">
               <h3
@@ -191,7 +193,7 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
                 {destination.name}
               </h3>
               <span className="shrink-0 text-[10px] font-medium text-white/75 transition group-hover:text-white">
-                Ấn để lật
+                {t("Ấn để lật", "Click to flip")}
               </span>
             </div>
           </div>
@@ -278,13 +280,13 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
           <div className="mt-3 space-y-1.5 border-t border-cream-200 pt-2.5 text-[11px] leading-relaxed text-ink-600">
             {destination.highlights.length > 0 && (
               <p className="line-clamp-1">
-                <span className="font-semibold text-forest-950">Nổi bật: </span>
+                <span className="font-semibold text-forest-950">{t("Nổi bật: ", "Highlights: ")}</span>
                 {destination.highlights.slice(0, 3).join(", ")}
               </p>
             )}
             {destination.signatureFoods.length > 0 && (
               <p className="line-clamp-1">
-                <span className="font-semibold text-forest-950">Đặc sản: </span>
+                <span className="font-semibold text-forest-950">{t("Đặc sản: ", "Local food: ")}</span>
                 {destination.signatureFoods.slice(0, 3).join(", ")}
               </p>
             )}
@@ -294,8 +296,8 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
           <div className="mt-auto border-t border-cream-200 pt-3">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] font-semibold tabular-nums text-forest-950">
-                Từ {formatVNDShort(destination.dailyCostVnd.balanced)}
-                <span className="font-normal text-ink-600">/ngày</span>
+                {t("Từ", "From")} {formatVNDShort(destination.dailyCostVnd.balanced)}
+                <span className="font-normal text-ink-600">{t("/ngày", "/day")}</span>
               </p>
 
               <div className="flex items-center gap-1.5">
@@ -307,14 +309,14 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
                   }}
                   className="rounded-full px-2 py-1 text-[11px] font-semibold text-ink-600 transition hover:bg-cream-200 hover:text-forest-950"
                 >
-                  Chi tiết
+                  {t("Chi tiết", "Details")}
                 </button>
                 <button
                   type="button"
                   onClick={(e) => onPlanWithAI(destination, e)}
                   className="inline-flex items-center gap-1 rounded-full bg-forest-900 px-3 py-1.5 text-[11px] font-semibold text-cream-50 transition hover:bg-forest-800 active:scale-[0.98]"
                 >
-                  <span>Lên lịch</span>
+                  <span>{t("Lên lịch", "Plan")}</span>
                   <ArrowRight className="h-3 w-3" />
                 </button>
               </div>

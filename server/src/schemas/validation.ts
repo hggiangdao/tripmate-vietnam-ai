@@ -41,6 +41,7 @@ export const aiChatSchema = z
     threadId: z.string().trim().nullable().optional(),
     selectedPackageTier: z.enum(["budget", "balanced", "experience"]).nullable().optional(),
     useTravelProfile: z.boolean().optional().default(true),
+    language: z.enum(["vi", "en"]).optional().default("vi"),
   })
   .refine(
     (val) => Boolean(val.message.trim() || val.selectedPackageTier),

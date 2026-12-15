@@ -102,6 +102,7 @@ export const aiApi = {
     threadId?: string | null;
     selectedPackageTier?: PackageTier | null;
     useTravelProfile?: boolean;
+    language?: "vi" | "en";
   }): Promise<ClientAIChatResponseData> {
     const { data } = await apiClient.post<ApiResponse<ClientAIChatResponseData>>("/ai/chat", payload);
     return data.data!;

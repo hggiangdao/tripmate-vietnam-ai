@@ -21,6 +21,7 @@ import {
   setGuestThreadId,
   useAuth,
 } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { AtmosphericBackdrop } from "../components/common/AtmosphericBackdrop";
 import {
   PackageCompareGrid,
@@ -44,18 +45,32 @@ import {
   getRegionFallbackImage,
 } from "../utils/format";
 
-const STARTER_PROMPTS = [
+const STARTER_PROMPTS_VI = [
   "Tôi ở TP.HCM, muốn đi biển nghỉ dưỡng 3 ngày 2 đêm cho 2 người, ngân sách khoảng 8 triệu",
   "Xuất phát từ Hà Nội đi núi săn mây 4 ngày 3 đêm, thích chụp ảnh và đồ ăn địa phương, khoảng 10 triệu",
   "Từ Cần Thơ muốn đi Đà Lạt hoặc Măng Đen 3 ngày 2 đêm, thích không khí mát mẻ, yên tĩnh",
   "Đi Sa Pa từ Đồng Tháp 5 ngày 4 đêm cho 2 người, ngân sách 15-20 triệu, so sánh giúp máy bay và tàu hỏa",
 ];
 
-const PROGRESS_STEPS = [
+const STARTER_PROMPTS_EN = [
+  "Departing from Ho Chi Minh City, looking for a 3-day beach getaway for 2 people, budget around 8 million VND",
+  "From Hanoi to the northern mountains for 4 days, love cloud hunting, photography and local food, around 10 million VND",
+  "From Can Tho to Da Lat or Mang Den for 3 days, cool climate and peaceful pine-forest cafes",
+  "From Dong Thap to Sa Pa for 5 days for 2 people, budget 15–20 million VND, compare flights vs train",
+];
+
+const PROGRESS_STEPS_VI = [
   "Đang đọc nhu cầu và điều kiện chuyến đi của bạn...",
   "Đang kiểm tra dự báo thời tiết và thời gian di chuyển thực tế...",
   "Đang cân đối ngân sách để đóng gói 3 phương án tối ưu...",
   "Đang sắp xếp lịch trình từng buổi và gợi ý địa điểm thực tế...",
+];
+
+const PROGRESS_STEPS_EN = [
+  "Reading your travel preferences and requirements...",
+  "Checking live weather forecasts and realistic travel times...",
+  "Balancing your budget across 3 tailored packages...",
+  "Building your day-by-day itinerary with real local spots...",
 ];
 
 const EMPTY_REQUIREMENTS: Partial<TripRequirementsDTO> = {};
@@ -66,6 +81,9 @@ interface PlannerLocationState {
 
 export const PlannerPage: React.FC = () => {
   const { user, openAuthModal } = useAuth();
+  const { lang, isEn, t } = useLanguage();
+  const starterPrompts = isEn ? STARTER_PROMPTS_EN : STARTER_PROMPTS_VI;
+  const progressSteps = isEn ? PROGRESS_STEPS_EN : PROGRESS_STEPS_VI;
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTripId = searchParams.get("tripId");
@@ -170,7 +188,7 @@ export const PlannerPage: React.FC = () => {
       return;
     }
     const timer = window.setInterval(() => {
-      setProgressIdx((prev) => (prev + 1) % PROGRESS_STEPS.length);
+      setProgressIdx((prev) => (prev + 1) % PROGRESS_STEPS_VI.length);
     }, 2400);
     return () => window.clearInterval(timer);
   }, [sending]);
@@ -196,10 +214,19 @@ export const PlannerPage: React.FC = () => {
       const optimisticText =
         trimmed ||
         (selectedTier === "budget"
-          ? "Tôi chọn Gói Tiết kiệm, hãy lập lịch trình chi tiết giúp tôi."
+          ? t(
+              "Tôi chọn Gói Tiết kiệm, hãy lập lịch trình chi tiết giúp tôi.",
+              "I choose the Budget Package — please generate the detailed day-by-day itinerary."
+            )
           : selectedTier === "balanced"
-          ? "Tôi chọn Gói Cân bằng, hãy lập lịch trình chi tiết giúp tôi."
-          : "Tôi chọn Gói Trải nghiệm, hãy lập lịch trình chi tiết giúp tôi.");
+          ? t(
+              "Tôi chọn Gói Cân bằng, hãy lập lịch trình chi tiết giúp tôi.",
+              "I choose the Balanced Package — please generate the detailed day-by-day itinerary."
+            )
+          : t(
+              "Tôi chọn Gói Trải nghiệm, hãy lập lịch trình chi tiết giúp tôi.",
+              "I choose the Experience Package — please generate the detailed day-by-day itinerary."
+            ));
 
       setMessages((prev) => [
         ...prev,
@@ -219,6 +246,7 @@ export const PlannerPage: React.FC = () => {
           threadId: overrideThreadId !== undefined ? overrideThreadId : threadId,
           selectedPackageTier: selectedTier ?? null,
           useTravelProfile: Boolean(user && useTravelProfile),
+          language: lang,
         });
 
         applyAIResponse(res.ai, res.tripId);
@@ -241,9 +269,11 @@ export const PlannerPage: React.FC = () => {
     },
     [
       applyAIResponse,
+      lang,
       searchParams,
       sending,
       setSearchParams,
+      t,
       threadId,
       tripId,
       useTravelProfile,
@@ -434,20 +464,23 @@ export const PlannerPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2 border-b border-cream-200 px-5 py-4">
               <div>
                 <h1 className="font-display text-lg font-bold text-forest-950">
-                  Trợ lý du lịch AI
+                  {t("Trợ lý du lịch AI", "AI Travel Assistant")}
                 </h1>
                 <p className="text-xs text-ink-600">
-                  Tư vấn điểm đến, ngân sách &amp; lịch trình Việt Nam
+                  {t(
+                    "Tư vấn điểm đến, ngân sách & lịch trình Việt Nam",
+                    "Vietnam destinations, budgets & day-by-day plans"
+                  )}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleReset}
-                title="Bắt đầu cuộc trò chuyện mới"
+                title={t("Bắt đầu cuộc trò chuyện mới", "Start a new conversation")}
                 className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-cream-300 bg-white px-3 py-1 text-xs font-semibold text-ink-600 transition hover:border-forest-900 hover:text-forest-950"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Làm mới
+                {t("Làm mới", "Reset")}
               </button>
             </div>
 
@@ -457,7 +490,7 @@ export const PlannerPage: React.FC = () => {
                 <label className="flex cursor-pointer items-center justify-between gap-2 text-xs">
                   <span className="flex items-center gap-1.5 font-semibold text-forest-900">
                     <UserCheck className="h-4 w-4 text-forest-700" />
-                    Tự điền từ Hồ sơ cá nhân
+                    {t("Tự điền từ Hồ sơ cá nhân", "Auto-fill from Travel Profile")}
                   </span>
                   <input
                     type="checkbox"
@@ -468,8 +501,9 @@ export const PlannerPage: React.FC = () => {
                 </label>
                 {useTravelProfile && (
                   <p className="mt-1 text-[11px] text-ink-600">
-                    Từ <strong>{user.travelProfile.defaultOrigin}</strong> •{" "}
-                    {user.travelProfile.defaultTravelers} người • Ngân sách{" "}
+                    {t("Từ", "From")} <strong>{user.travelProfile.defaultOrigin}</strong> •{" "}
+                    {user.travelProfile.defaultTravelers} {t("người", "people")} •{" "}
+                    {t("Ngân sách", "Budget")}{" "}
                     <strong>{formatVNDShort(user.travelProfile.typicalBudgetVnd)}</strong>
                   </p>
                 )}
@@ -487,19 +521,28 @@ export const PlannerPage: React.FC = () => {
                 <div className="space-y-3">
                   <div className="rounded-2xl border border-cream-200 bg-white p-4 text-sm leading-relaxed text-ink-900">
                     <p className="font-semibold text-forest-950">
-                      Chào bạn{user ? ` ${user.fullName}` : ""}!
+                      {t("Chào bạn", "Hi")}
+                      {user ? ` ${user.fullName}` : ""}!
                     </p>
                     <p className="mt-1 text-ink-600">
-                      Hãy chia sẻ điểm xuất phát, số ngày, ngân sách và sở thích của bạn — kể cả khi bạn <strong>chưa chọn được nơi đi</strong>. Mình sẽ lọc thời tiết và gợi ý 3 gói phù hợp nhất.
+                      {isEn ? (
+                        <>
+                          Share your departure city, trip length, budget, and travel style — even if you <strong>haven&apos;t picked a destination yet</strong>. I&apos;ll filter live weather and craft 3 tailored packages.
+                        </>
+                      ) : (
+                        <>
+                          Hãy chia sẻ điểm xuất phát, số ngày, ngân sách và sở thích của bạn — kể cả khi bạn <strong>chưa chọn được nơi đi</strong>. Mình sẽ lọc thời tiết và gợi ý 3 gói phù hợp nhất.
+                        </>
+                      )}
                     </p>
                   </div>
 
                   <div>
                     <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-400">
-                      Thử nhanh một yêu cầu
+                      {t("Thử nhanh một yêu cầu", "Try a quick prompt")}
                     </p>
                     <div className="mt-2 space-y-2">
-                      {STARTER_PROMPTS.slice(0, 3).map((prompt) => (
+                      {starterPrompts.slice(0, 3).map((prompt) => (
                         <button
                           key={prompt}
                           type="button"
@@ -541,10 +584,12 @@ export const PlannerPage: React.FC = () => {
                 >
                   <div className="flex items-center gap-2 text-xs font-semibold text-forest-950">
                     <Loader2 className="h-4 w-4 animate-spin text-terracotta-600" />
-                    <span>Đang xây dựng gợi ý phù hợp...</span>
+                    <span>
+                      {t("Đang xây dựng gợi ý phù hợp...", "Crafting tailored recommendations...")}
+                    </span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-forest-800">
-                    {PROGRESS_STEPS[progressIdx]}
+                    {progressSteps[progressIdx]}
                   </p>
                 </div>
               )}
@@ -569,13 +614,16 @@ export const PlannerPage: React.FC = () => {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   rows={2}
-                  placeholder="Nhập nhu cầu hoặc yêu cầu chỉnh sửa lịch trình..."
+                  placeholder={t(
+                    "Nhập nhu cầu hoặc yêu cầu chỉnh sửa lịch trình...",
+                    "Describe your trip or ask to adjust the itinerary..."
+                  )}
                   className="max-h-32 flex-1 resize-none bg-transparent px-2 py-1 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
-                  aria-label="Gửi tin nhắn"
+                  aria-label={t("Gửi tin nhắn", "Send message")}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest-900 text-cream-50 transition hover:bg-forest-800 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <ArrowUp className="h-5 w-5" />
@@ -754,20 +802,26 @@ export const PlannerPage: React.FC = () => {
             ) : (
               <div className="py-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E7E2D8]">
-                  Bắt đầu hành trình mới
+                  {t("Bắt đầu hành trình mới", "Start a new journey")}
                 </p>
                 <h2
                   className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl"
                   style={{ textShadow: "0 4px 20px rgba(10, 24, 18, 0.35)" }}
                 >
-                  Mô tả chuyến đi mong muốn để xem 3 gói gợi ý
+                  {t(
+                    "Mô tả chuyến đi mong muốn để xem 3 gói gợi ý",
+                    "Describe your ideal trip to compare 3 tailored packages"
+                  )}
                 </h2>
                 <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#EFECE6]">
-                  Nhắn yêu cầu của bạn ở khung bên trái hoặc chọn nhanh một gợi ý bên dưới. Bảng so sánh chi phí, thời tiết và lịch trình sẽ hiện ngay tại đây.
+                  {t(
+                    "Nhắn yêu cầu của bạn ở khung bên trái hoặc chọn nhanh một gợi ý bên dưới. Bảng so sánh chi phí, thời tiết và lịch trình sẽ hiện ngay tại đây.",
+                    "Chat on the left or pick a starter prompt below. Package comparisons, live weather, and day-by-day plans will appear right here."
+                  )}
                 </p>
 
                 <div className="mt-6 space-y-2.5">
-                  {STARTER_PROMPTS.map((prompt, idx) => (
+                  {starterPrompts.map((prompt, idx) => (
                     <button
                       key={prompt}
                       type="button"

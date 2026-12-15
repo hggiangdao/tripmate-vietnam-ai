@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Check, Heart, MapPin, Save, Trash2, User } from "lucide-react";
 import { favoritesApi } from "../api/endpoints";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { AtmosphericBackdrop } from "../components/common/AtmosphericBackdrop";
 import type { FavoriteDTO } from "../types/api";
 import { extractErrorMessage, formatVND } from "../utils/format";
@@ -38,6 +39,7 @@ const AVOID_OPTIONS = [
 
 export const ProfilePage: React.FC = () => {
   const { user, loading: authLoading, openAuthModal, updateProfile } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState("");
@@ -139,17 +141,20 @@ export const ProfilePage: React.FC = () => {
             <User className="h-6 w-6" />
           </div>
           <h1 className="mt-5 font-display text-3xl font-bold text-forest-950">
-            Hồ sơ du lịch cá nhân
+            {t("Hồ sơ du lịch cá nhân", "Personal Travel Profile")}
           </h1>
           <p className="mt-3 text-sm text-ink-600">
-            Đăng nhập để lưu điểm xuất phát mặc định, ngân sách quen thuộc và gu du lịch cho các lần lập kế hoạch sau.
+            {t(
+              "Đăng nhập để lưu điểm xuất phát mặc định, ngân sách quen thuộc và gu du lịch cho các lần lập kế hoạch sau.",
+              "Sign in to save your default departure city, typical budget, and travel preferences for future trips."
+            )}
           </p>
           <button
             type="button"
             onClick={() => openAuthModal("login")}
             className="mt-6 min-h-[44px] rounded-full bg-forest-900 px-6 py-2.5 text-sm font-semibold text-cream-50 hover:bg-forest-800"
           >
-            Đăng nhập ngay
+            {t("Đăng nhập ngay", "Sign in now")}
           </button>
         </div>
       </div>

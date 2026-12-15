@@ -3,6 +3,12 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { destinationsApi, favoritesApi } from "../api/endpoints";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
+import {
+  localizeDestination,
+  localizeMacroRegion,
+  localizeTag,
+} from "../i18n/destinationsEn";
 import type { DestinationDTO, MacroRegion } from "../types/api";
 import { DestinationCard } from "../components/explore/DestinationCard";
 import { DestinationDetailModal } from "../components/explore/DestinationDetailModal";
@@ -20,6 +26,7 @@ export const ExplorePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user, openAuthModal } = useAuth();
+  const { lang, t } = useLanguage();
 
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
   const [macroRegion, setMacroRegion] = useState<MacroRegion | "">(
@@ -93,7 +100,13 @@ export const ExplorePage: React.FC = () => {
   const handleToggleFavorite = async (dest: DestinationDTO, e: React.MouseEvent) => {
     e.stopPropagation();
     if (!user) {
-      openAuthModal("login", "Đăng nhập để lưu điểm đến yêu thích vào hồ sơ của bạn.");
+      openAuthModal(
+        "login",
+        t(
+          "Đăng nhập để lưu điểm đến yêu thích vào hồ sơ của bạn.",
+          "Sign in to save favorite destinations to your profile."
+        )
+      );
       return;
     }
     try {
@@ -115,13 +128,16 @@ export const ExplorePage: React.FC = () => {
 
   const handlePlanWithAI = (dest: DestinationDTO, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    const origin = user?.travelProfile.defaultOrigin || "TP.HCM";
+    const origin = user?.travelProfile.defaultOrigin || (lang === "en" ? "Ho Chi Minh City" : "TP.HCM");
     const days = dest.recommendedDays[0] ?? 3;
     const estBudgetM = Math.max(
       3,
       Math.round((dest.dailyCostVnd.balanced * days * 2 + 2_000_000) / 1_000_000)
     );
-    const prompt = `Mình muốn đi ${dest.name} từ ${origin} trong ${days} ngày, ngân sách khoảng ${estBudgetM} triệu cho 2 người.`;
+    const prompt =
+      lang === "en"
+        ? `I want to travel to ${dest.name} from ${origin} for ${days} days, budget around ${estBudgetM} million VND for 2 people.`
+        : `Mình muốn đi ${dest.name} từ ${origin} trong ${days} ngày, ngân sách khoảng ${estBudgetM} triệu cho 2 người.`;
     navigate("/planner", { state: { initialPrompt: prompt, destinationName: dest.name } });
   };
 
@@ -155,16 +171,19 @@ export const ExplorePage: React.FC = () => {
         {/* 1. Compact Centered Editorial Masthead directly over misty backdrop */}
         <header className="mx-auto max-w-[1280px] px-5 pb-6 pt-9 text-center sm:px-8 sm:pt-11">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E7E2D8]">
-            65 điểm đến ba miền
+            {t("65 điểm đến ba miền", "65 Destinations Across Vietnam")}
           </p>
           <h1
             className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl"
             style={{ textShadow: "0 4px 24px rgba(10, 24, 18, 0.40)" }}
           >
-            Khám phá Việt Nam
+            {t("Khám phá Việt Nam", "Explore Vietnam")}
           </h1>
           <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-[#EFECE6] sm:text-sm">
-            Ấn vào thẻ hoặc giữ chuột 5 giây để lật xem câu chuyện, mùa đẹp và lên lịch trình riêng.
+            {t(
+              "Ấn vào thẻ hoặc giữ chuột 5 giây để lật xem câu chuyện, mùa đẹp và lên lịch trình riêng.",
+              "Click a card or hover for 5 seconds to flip and explore highlights, best seasons, and plan your trip."
+            )}
           </p>
         </header>
 
@@ -191,7 +210,7 @@ export const ExplorePage: React.FC = () => {
                     setSearch(e.target.value);
                     syncParams({ search: e.target.value, macroRegion, tag, month });
                   }}
-                  placeholder="Tìm tên điểm đến, tỉnh thành..."
+                  placeholder={t("Tìm tên điểm đến, tỉnh thành...", "Search destinations, provinces...")}
                   style={{
                     backgroundColor: "rgba(255, 255, 255, 0.12)",
                     border: "1px solid rgba(255, 255, 255, 0.22)",
@@ -230,7 +249,7 @@ export const ExplorePage: React.FC = () => {
                           : "text-white/80 hover:bg-white/15 hover:text-white"
                       }`}
                     >
-                      {r || "Tất cả"}
+                      {r ? localizeMacroRegion(r, lang) : t("Tất cả", "All")}
                     </button>
                   ))}
                 </div>
@@ -255,7 +274,7 @@ export const ExplorePage: React.FC = () => {
                     }`}
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" />
-                    <span>Bộ lọc</span>
+                    <span>{t("Bộ lọc", "Filters")}</span>
                     {secondaryFilterCount > 0 && (
                       <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-forest-900 px-1 text-[10px] text-cream-50">
                         {secondaryFilterCount}
@@ -293,11 +312,11 @@ export const ExplorePage: React.FC = () => {
                     htmlFor="explore-month"
                     className="text-xs font-semibold text-[#E7E2D8]"
                   >
-                    Mùa đẹp:
+                    {t("Mùa đẹp:", "Best season:")}
                   </label>
                   <select
                     id="explore-month"
-                    aria-label="Lọc theo tháng đẹp"
+                    aria-label={t("Lọc theo tháng đẹp", "Filter by best month")}
                     value={month}
                     onChange={(e) => {
                       setMonth(e.target.value);
@@ -305,10 +324,10 @@ export const ExplorePage: React.FC = () => {
                     }}
                     className="rounded-full border border-white/25 bg-forest-950 px-3.5 py-1.5 text-xs font-semibold text-white focus:border-white focus:outline-none"
                   >
-                    <option value="">Mọi tháng trong năm</option>
+                    <option value="">{t("Mọi tháng trong năm", "Any month")}</option>
                     {MONTHS.map((m) => (
                       <option key={m} value={String(m)}>
-                        Đẹp vào Tháng {m}
+                        {t(`Đẹp vào Tháng ${m}`, `Best in Month ${m}`)}
                       </option>
                     ))}
                   </select>
@@ -317,19 +336,19 @@ export const ExplorePage: React.FC = () => {
                 {availableTags.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="mr-1 text-xs font-semibold text-[#E7E2D8]">
-                      Phong cách:
+                      {t("Phong cách:", "Style:")}
                     </span>
-                    {availableTags.slice(0, 10).map((t) => (
+                    {availableTags.slice(0, 10).map((tagItem) => (
                       <button
-                        key={t}
+                        key={tagItem}
                         type="button"
                         onClick={() => {
-                          const nextTag = tag === t ? "" : t;
+                          const nextTag = tag === tagItem ? "" : tagItem;
                           setTag(nextTag);
                           syncParams({ search, macroRegion, tag: nextTag, month });
                         }}
                         style={
-                          tag === t
+                          tag === tagItem
                             ? undefined
                             : {
                                 backgroundColor: "rgba(255, 255, 255, 0.10)",
@@ -337,12 +356,12 @@ export const ExplorePage: React.FC = () => {
                               }
                         }
                         className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                          tag === t
+                          tag === tagItem
                             ? "bg-terracotta-600 text-white"
                             : "text-white/85 hover:bg-white/20 hover:text-white"
                         }`}
                       >
-                        {t}
+                        {localizeTag(tagItem, lang)}
                       </button>
                     ))}
                   </div>
@@ -356,9 +375,9 @@ export const ExplorePage: React.FC = () => {
         <main className="mx-auto max-w-[1280px] px-5 pb-20 pt-9 sm:px-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-sm text-[#E7E2D8]">
             <span>
-              Tìm thấy{" "}
-              <strong className="tabular-nums text-white">{total}</strong> địa điểm
-              phù hợp
+              {t("Tìm thấy", "Found")}{" "}
+              <strong className="tabular-nums text-white">{total}</strong>{" "}
+              {t("địa điểm phù hợp", "matching destinations")}
             </span>
             {(tag || month) && (
               <div className="flex items-center gap-2 text-xs">
@@ -370,12 +389,12 @@ export const ExplorePage: React.FC = () => {
                     }}
                     className="rounded-full px-3 py-1 font-semibold text-white"
                   >
-                    Tháng {month}
+                    {t(`Tháng ${month}`, `Month ${month}`)}
                   </span>
                 )}
                 {tag && (
                   <span className="rounded-full bg-terracotta-600 px-3 py-1 font-semibold text-white">
-                    {tag}
+                    {localizeTag(tag, lang)}
                   </span>
                 )}
               </div>
@@ -403,17 +422,20 @@ export const ExplorePage: React.FC = () => {
               className="rounded-3xl p-14 text-center text-white"
             >
               <p className="mb-2 font-display text-2xl font-bold text-white">
-                Chưa tìm thấy điểm đến nào khớp bộ lọc
+                {t("Chưa tìm thấy điểm đến nào khớp bộ lọc", "No destinations match your filters")}
               </p>
               <p className="mb-6 text-sm text-[#E7E2D8]">
-                Hãy thử xóa bớt bộ lọc để xem lại toàn bộ 65 điểm đến khắp Việt Nam.
+                {t(
+                  "Hãy thử xóa bớt bộ lọc để xem lại toàn bộ 65 điểm đến khắp Việt Nam.",
+                  "Try clearing some filters to explore all 65 destinations across Vietnam."
+                )}
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
                 className="min-h-[44px] rounded-full bg-cream-50 px-6 py-2.5 text-sm font-semibold text-forest-950 transition hover:bg-white"
               >
-                Xem lại toàn bộ 65 địa điểm
+                {t("Xem lại toàn bộ 65 địa điểm", "View all 65 destinations")}
               </button>
             </div>
           ) : (
@@ -421,7 +443,7 @@ export const ExplorePage: React.FC = () => {
               {items.map((dest, idx) => (
                 <DestinationCard
                   key={dest.id}
-                  destination={dest}
+                  destination={localizeDestination(dest, lang)}
                   priority={idx < 8}
                   onSelect={setActiveDest}
                   onToggleFavorite={handleToggleFavorite}
@@ -434,7 +456,7 @@ export const ExplorePage: React.FC = () => {
       </div>
 
       <DestinationDetailModal
-        destination={activeDest}
+        destination={activeDest ? localizeDestination(activeDest, lang) : null}
         onClose={() => setActiveDest(null)}
         onToggleFavorite={handleToggleFavorite}
         onPlanWithAI={(dest) => {

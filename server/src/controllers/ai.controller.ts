@@ -47,6 +47,7 @@ export async function aiChatProxyController(
       threadId?: string | null;
       selectedPackageTier?: PackageTier | null;
       useTravelProfile?: boolean;
+      language?: "vi" | "en";
     };
 
     let targetThreadId = body.threadId ?? null;
@@ -84,6 +85,7 @@ export async function aiChatProxyController(
       message: finalMessage,
       thread_id: targetThreadId,
       selected_package_tier: body.selectedPackageTier ?? null,
+      language: body.language ?? "vi",
     });
 
     let tripId: string | null = null;

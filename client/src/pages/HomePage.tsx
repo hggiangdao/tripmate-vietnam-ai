@@ -2,30 +2,39 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 
 const HERO_SLIDES = [
   {
     id: "hero-1",
-    label: "Tràng An • Ninh Bình",
-    src: "/images/fallbacks/hero/1.jpg",
+    labelVi: "Tràng An • Ninh Bình",
+    labelEn: "Trang An • Ninh Binh",
+    srcVi: "/images/fallbacks/hero/1.jpg",
+    srcEn: "/images/fallbacks/hero-en/1.jpg",
     fallback: "/images/fallbacks/heritage-town.jpg",
   },
   {
     id: "hero-2",
-    label: "Ruộng bậc thang • Tây Bắc",
-    src: "/images/fallbacks/hero/2.jpg",
+    labelVi: "Ruộng bậc thang • Tây Bắc",
+    labelEn: "Rice Terraces • Northwest Vietnam",
+    srcVi: "/images/fallbacks/hero/2.jpg",
+    srcEn: "/images/fallbacks/hero-en/2.jpg",
     fallback: "/images/fallbacks/mountain-north.jpg",
   },
   {
     id: "hero-3",
-    label: "Chiều quăng lưới • Miền Trung",
-    src: "/images/fallbacks/hero/3.jpg",
+    labelVi: "Chiều quăng lưới • Miền Trung",
+    labelEn: "Sunset Fishing • Central Vietnam",
+    srcVi: "/images/fallbacks/hero/3.jpg",
+    srcEn: "/images/fallbacks/hero-en/3.jpg",
     fallback: "/images/fallbacks/beach-island.jpg",
   },
   {
     id: "hero-4",
-    label: "Biển sớm bình yên • Việt Nam",
-    src: "/images/fallbacks/hero/4.jpg",
+    labelVi: "Biển sớm bình yên • Việt Nam",
+    labelEn: "Peaceful Morning Sea • Vietnam",
+    srcVi: "/images/fallbacks/hero/4.jpg",
+    srcEn: "/images/fallbacks/hero-en/4.jpg",
     fallback: "/images/fallbacks/beach-island.jpg",
   },
 ];
@@ -34,6 +43,7 @@ const HERO_INTERVAL_MS = 5000;
 
 export const HomePage: React.FC = () => {
   const { user, openAuthModal } = useAuth();
+  const { isEn, t } = useLanguage();
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
@@ -102,17 +112,23 @@ export const HomePage: React.FC = () => {
 
       {/* Full-viewport 4-slide crossfade (on mobile preserves 16:9 framing so Vietnam TRAVEL is never cropped) */}
       <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-auto sm:h-screen">
-        {HERO_SLIDES.map((slide, idx) => (
+        {HERO_SLIDES.map((slide, idx) => {
+          const slideSrc = isEn ? slide.srcEn : slide.srcVi;
+          const slideLabel = isEn ? slide.labelEn : slide.labelVi;
+          return (
           <img
-            key={slide.id}
-            src={slide.src}
-            alt={slide.label}
+            key={`${slide.id}-${isEn ? "en" : "vi"}`}
+            src={slideSrc}
+            alt={slideLabel}
             loading={idx === 0 ? "eager" : "lazy"}
             decoding="async"
             onError={(e) => {
               const target = e.currentTarget;
               if (!target.dataset.fb) {
                 target.dataset.fb = "1";
+                target.src = slide.srcVi;
+              } else if (target.dataset.fb === "1") {
+                target.dataset.fb = "2";
                 target.src = slide.fallback;
               }
             }}
@@ -120,7 +136,8 @@ export const HomePage: React.FC = () => {
               idx === activeSlide ? "opacity-100" : "opacity-0"
             }`}
           />
-        ))}
+          );
+        })}
 
         {/* Gentle bottom vignette only so buttons and dots stay crisp */}
         <div
@@ -138,7 +155,7 @@ export const HomePage: React.FC = () => {
             to="/planner"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-cream-50 px-8 py-3 text-sm font-semibold text-forest-950 shadow-xl transition hover:-translate-y-0.5 hover:bg-white active:scale-[0.98] md:text-[15px]"
           >
-            Lên kế hoạch ngay
+            {t("Lên kế hoạch ngay", "Plan Your Trip")}
           </Link>
 
           {user ? (
@@ -147,7 +164,7 @@ export const HomePage: React.FC = () => {
               style={{ backgroundColor: "rgba(17, 43, 32, 0.58)" }}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/90 px-8 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white hover:text-forest-950 active:scale-[0.98] md:text-[15px]"
             >
-              Chuyến đi của tôi
+              {t("Chuyến đi của tôi", "My Trips")}
             </Link>
           ) : (
             <button
@@ -156,7 +173,7 @@ export const HomePage: React.FC = () => {
               style={{ backgroundColor: "rgba(17, 43, 32, 0.58)" }}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/90 px-8 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white hover:text-forest-950 active:scale-[0.98] md:text-[15px]"
             >
-              Đăng nhập
+              {t("Đăng nhập", "Sign In")}
             </button>
           )}
         </div>
@@ -167,14 +184,14 @@ export const HomePage: React.FC = () => {
             className="text-[11px] font-medium tracking-wide text-white/90 sm:text-xs"
             style={{ textShadow: "0 1px 8px rgba(0, 0, 0, 0.6)" }}
           >
-            {currentSlide.label}
+            {isEn ? currentSlide.labelEn : currentSlide.labelVi}
           </span>
 
           <div className="flex items-center gap-2.5">
             <div
               className="flex items-center gap-1.5"
               role="tablist"
-              aria-label="Chọn ảnh nền Việt Nam"
+              aria-label={t("Chọn ảnh nền Việt Nam", "Select background")}
             >
               {HERO_SLIDES.map((slide, idx) => (
                 <button
@@ -182,7 +199,9 @@ export const HomePage: React.FC = () => {
                   type="button"
                   role="tab"
                   aria-selected={idx === activeSlide}
-                  aria-label={`Xem ảnh ${idx + 1}: ${slide.label}`}
+                  aria-label={`${t("Xem ảnh", "View slide")} ${idx + 1}: ${
+                    isEn ? slide.labelEn : slide.labelVi
+                  }`}
                   onClick={() => setActiveSlide(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === activeSlide
@@ -223,14 +242,14 @@ export const HomePage: React.FC = () => {
           to="/planner"
           className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-full bg-cream-50 px-4 py-2.5 text-sm font-semibold text-forest-950"
         >
-          Lên kế hoạch ngay
+          {t("Lên kế hoạch ngay", "Plan Your Trip")}
         </Link>
         {user ? (
           <Link
             to="/trips"
             className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-full border border-white/85 px-4 py-2.5 text-sm font-semibold text-white"
           >
-            Chuyến đi của tôi
+            {t("Chuyến đi của tôi", "My Trips")}
           </Link>
         ) : (
           <button
@@ -238,7 +257,7 @@ export const HomePage: React.FC = () => {
             onClick={() => openAuthModal("login")}
             className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-full border border-white/85 px-4 py-2.5 text-sm font-semibold text-white"
           >
-            Đăng nhập
+            {t("Đăng nhập", "Sign In")}
           </button>
         )}
       </div>

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { tripsApi } from "../api/endpoints";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { AtmosphericBackdrop } from "../components/common/AtmosphericBackdrop";
 import { DestinationGalleryCarousel } from "../components/common/DestinationGalleryCarousel";
 import type { TripDTO, TripStatus } from "../types/api";
@@ -45,6 +46,7 @@ function formatTripSchedule(startDate: string | null, durationDays?: number | nu
 
 export const MyTripsPage: React.FC = () => {
   const { user, loading: authLoading, openAuthModal } = useAuth();
+  const { t } = useLanguage();
   const [trips, setTrips] = useState<TripDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -94,10 +96,13 @@ export const MyTripsPage: React.FC = () => {
             <Luggage className="h-6 w-6" />
           </div>
           <h1 className="mt-5 font-display text-3xl font-bold text-forest-950">
-            Lưu trữ &amp; quản lý mọi chuyến đi của bạn
+            {t("Lưu trữ & quản lý mọi chuyến đi của bạn", "Save & manage all your trips")}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-ink-600">
-            Đăng nhập để lưu lịch trình, tự chỉnh sửa tay, chuẩn bị checklist hành lý, ghi chép chi tiêu và chia sẻ link cho bạn bè.
+            {t(
+              "Đăng nhập để lưu lịch trình, tự chỉnh sửa tay, chuẩn bị checklist hành lý, ghi chép chi tiêu và chia sẻ link cho bạn bè.",
+              "Sign in to save itineraries, make manual edits, manage packing checklists, split expenses, and share links with friends."
+            )}
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
@@ -105,14 +110,14 @@ export const MyTripsPage: React.FC = () => {
               onClick={() => openAuthModal("login")}
               className="min-h-[44px] rounded-full bg-forest-900 px-6 py-2.5 text-sm font-semibold text-cream-50 transition hover:bg-forest-800"
             >
-              Đăng nhập ngay
+              {t("Đăng nhập ngay", "Sign in now")}
             </button>
             <button
               type="button"
               onClick={() => openAuthModal("register")}
               className="min-h-[44px] rounded-full border border-cream-300 bg-white px-6 py-2.5 text-sm font-semibold text-forest-950 transition hover:border-forest-900"
             >
-              Tạo tài khoản miễn phí
+              {t("Tạo tài khoản miễn phí", "Create free account")}
             </button>
           </div>
         </div>
@@ -131,16 +136,19 @@ export const MyTripsPage: React.FC = () => {
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E7E2D8]">
-              Kho hành trình cá nhân
+              {t("Kho hành trình cá nhân", "Personal itinerary library")}
             </p>
             <h1
               className="mt-1.5 font-display text-3xl font-bold text-white sm:text-4xl"
               style={{ textShadow: "0 4px 20px rgba(10, 24, 18, 0.35)" }}
             >
-              Chuyến đi của tôi
+              {t("Chuyến đi của tôi", "My Trips")}
             </h1>
             <p className="mt-2 text-sm text-[#EFECE6]">
-              Quản lý lịch trình, checklist chuẩn bị, chi tiêu thực tế và đường dẫn chia sẻ.
+              {t(
+                "Quản lý lịch trình, checklist chuẩn bị, chi tiêu thực tế và đường dẫn chia sẻ.",
+                "Manage itineraries, packing checklists, actual expenses, group splits, and share links."
+              )}
             </p>
           </div>
           <Link
@@ -148,7 +156,7 @@ export const MyTripsPage: React.FC = () => {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-forest-950 shadow-lg transition hover:-translate-y-0.5 hover:bg-white"
           >
             <Plus className="h-4 w-4" />
-            Lập chuyến đi mới
+            {t("Lập chuyến đi mới", "Plan a new trip")}
           </Link>
         </div>
 
@@ -175,17 +183,20 @@ export const MyTripsPage: React.FC = () => {
           >
             <Compass className="mx-auto h-10 w-10 text-terracotta-600" />
             <h2 className="mt-4 font-display text-2xl font-bold text-forest-950">
-              Bạn chưa có chuyến đi nào được lưu
+              {t("Bạn chưa có chuyến đi nào được lưu", "No saved trips yet")}
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">
-              Hãy mô tả chuyến đi mong muốn với trợ lý AI — lịch trình sẽ tự động lưu lại vào đây ngay khi bạn tạo.
+              {t(
+                "Hãy mô tả chuyến đi mong muốn với trợ lý AI — lịch trình sẽ tự động lưu lại vào đây ngay khi bạn tạo.",
+                "Describe your ideal trip to the AI Planner — your itinerary will automatically be saved here."
+              )}
             </p>
             <Link
               to="/planner"
               className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest-900 px-6 py-2.5 text-sm font-semibold text-cream-50 transition hover:bg-forest-800"
             >
               <Plus className="h-4 w-4" />
-              Bắt đầu lập kế hoạch ngay
+              {t("Bắt đầu lập kế hoạch ngay", "Start planning now")}
             </Link>
           </div>
         ) : (

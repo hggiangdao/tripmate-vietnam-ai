@@ -14,10 +14,11 @@ import type { ApiResponse, AuthResponseData, UserDTO } from "../types/contracts.
 const REFRESH_COOKIE_NAME = "tripmate_refresh_token";
 
 function setRefreshCookie(res: Response, token: string): void {
+  const isProd = env.NODE_ENV === "production";
   res.cookie(REFRESH_COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: env.NODE_ENV === "production",
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: "/api/auth",
   });
@@ -78,7 +79,13 @@ export async function logoutController(
     if (req.user?.id) {
       await logoutUser(req.user.id);
     }
-    res.clearCookie(REFRESH_COOKIE_NAME, { path: "/api/auth" });
+    const isProd = env.NODE_ENV === "production";
+    res.clearCookie(REFRESH_COOKIE_NAME, {
+      httpOnly: true,
+      sameSite: isProd ? "none" : "lax",
+      secure: isProd,
+      path: "/api/auth",
+    });
     res.status(200).json({
       success: true,
       data: { message: "Đã đăng xuất thành công." },

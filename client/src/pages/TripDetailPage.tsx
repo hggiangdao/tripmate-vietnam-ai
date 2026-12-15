@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { tripsApi } from "../api/endpoints";
+import { useLanguage } from "../context/LanguageContext";
 import { AtmosphericBackdrop } from "../components/common/AtmosphericBackdrop";
 import { DestinationGalleryCarousel } from "../components/common/DestinationGalleryCarousel";
 import { ExpenseSplitPanel } from "../components/trips/ExpenseSplitPanel";
@@ -78,6 +79,7 @@ function toDateInputValue(iso: string | null): string {
 
 export const TripDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { t } = useLanguage();
   const [trip, setTrip] = useState<TripDTO | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -568,7 +570,7 @@ export const TripDetailPage: React.FC = () => {
         >
           {(
             [
-              { id: "itinerary", label: "Lịch trình & Ghi chú", icon: FileText },
+              { id: "itinerary", label: t("Lịch trình & Ghi chú", "Itinerary & Notes"), icon: FileText },
               {
                 id: "checklist",
                 label: `Checklist (${checklistDoneCount}/${checklist.length})`,
@@ -576,10 +578,10 @@ export const TripDetailPage: React.FC = () => {
               },
               {
                 id: "expenses",
-                label: `Chi tiêu (${formatVND(actualTotal)})`,
+                label: `${t("Chi tiêu", "Expenses")} (${formatVND(actualTotal)})`,
                 icon: Receipt,
               },
-              { id: "share", label: "Chia sẻ bạn bè", icon: Share2 },
+              { id: "share", label: t("Chia sẻ bạn bè", "Share Trip"), icon: Share2 },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;

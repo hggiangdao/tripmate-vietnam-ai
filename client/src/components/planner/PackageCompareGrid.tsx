@@ -9,6 +9,7 @@ import {
   TrainFront,
 } from "lucide-react";
 import type { PackageTier, TravelPackageDTO } from "../../types/api";
+import { useLanguage } from "../../context/LanguageContext";
 import { formatVND, getRegionFallbackImage } from "../../utils/format";
 import { DestinationGalleryCarousel } from "../common/DestinationGalleryCarousel";
 
@@ -59,22 +60,32 @@ export const PackageCompareGrid: React.FC<PackageCompareGridProps> = ({
   resolveMedia,
   onSelectPackage,
 }) => {
+  const { t } = useLanguage();
   if (packages.length === 0) return null;
 
+  const tierEyebrow: Record<PackageTier, string> = {
+    budget: t("Tối ưu chi phí", "Best Value"),
+    balanced: t("Hài hòa & thoải mái", "Balanced & Comfortable"),
+    experience: t("Nghỉ dưỡng trọn vẹn", "Premium Experience"),
+  };
+
   return (
-    <section aria-label="So sánh 3 gói chuyến đi" className="space-y-5">
+    <section aria-label={t("So sánh 3 gói chuyến đi", "Compare 3 trip packages")} className="space-y-5">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E7E2D8]">
-          3 phương án dành cho bạn
+          {t("3 phương án dành cho bạn", "3 tailored options for you")}
         </p>
         <h2
           className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl"
           style={{ textShadow: "0 2px 16px rgba(10, 24, 18, 0.35)" }}
         >
-          So sánh 3 phương án tối ưu cho bạn
+          {t("So sánh 3 phương án tối ưu cho bạn", "Compare your 3 best trip options")}
         </h2>
         <p className="mt-1 text-sm text-[#DFD9CE]">
-          Chọn 1 gói để xem lịch trình chi tiết từng buổi và bảng dự trù đầy đủ.
+          {t(
+            "Chọn 1 gói để xem lịch trình chi tiết từng buổi và bảng dự trù đầy đủ.",
+            "Pick one package to generate a full day-by-day itinerary and itemized budget."
+          )}
         </p>
       </div>
 
@@ -121,7 +132,9 @@ export const PackageCompareGrid: React.FC<PackageCompareGridProps> = ({
                 <span
                   className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold ${meta.badgeClass}`}
                 >
-                  {pkg.recommended ? "Đề xuất phù hợp nhất" : meta.eyebrow}
+                  {pkg.recommended
+                    ? t("Đề xuất phù hợp nhất", "Best Match")
+                    : tierEyebrow[pkg.tier]}
                 </span>
                 <h3 className="mt-2.5 font-display text-xl font-bold text-forest-950">
                   {pkg.tier_label}
@@ -138,13 +151,13 @@ export const PackageCompareGrid: React.FC<PackageCompareGridProps> = ({
               {/* Price block — unobstructed single line */}
               <div className="mt-4 border-y border-cream-200 py-3.5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-400">
-                  Tổng chi phí dự kiến
+                  {t("Tổng chi phí dự kiến", "Estimated total")}
                 </p>
                 <p className="mt-1 whitespace-nowrap font-display text-[22px] font-bold leading-tight tabular-nums text-forest-950">
                   {formatVND(pkg.estimated_total_vnd)}
                 </p>
                 <p className="mt-1 text-xs tabular-nums text-ink-600">
-                  Khoảng {formatVND(pkg.per_person_vnd)} / người
+                  {t("Khoảng", "About")} {formatVND(pkg.per_person_vnd)} {t("/ người", "/ person")}
                 </p>
                 {pkg.budget_status && (
                   <p className="mt-1 text-xs font-medium text-forest-800">
@@ -181,7 +194,7 @@ export const PackageCompareGrid: React.FC<PackageCompareGridProps> = ({
               {pkg.cost_breakdown && pkg.cost_breakdown.length > 0 && (
                 <div className="mt-3.5 border-t border-cream-200 pt-3.5">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-400">
-                    Phân bổ dự kiến
+                    {t("Phân bổ dự kiến", "Cost breakdown")}
                   </p>
                   <ul className="mt-2 space-y-1.5 text-xs">
                     {pkg.cost_breakdown.slice(0, 4).map((item, idx) => (
@@ -203,7 +216,7 @@ export const PackageCompareGrid: React.FC<PackageCompareGridProps> = ({
               <div className="mt-3.5 flex-1 space-y-3 border-t border-cream-200 pt-3.5 text-xs">
                 {pkg.pros.length > 0 && (
                   <div>
-                    <p className="font-semibold text-forest-900">Điểm cộng</p>
+                    <p className="font-semibold text-forest-900">{t("Điểm cộng", "Pros")}</p>
                     <ul className="mt-1.5 space-y-1 text-ink-600">
                       {pkg.pros.slice(0, 3).map((pro, i) => (
                         <li key={i} className="flex items-start gap-1.5">
@@ -217,7 +230,7 @@ export const PackageCompareGrid: React.FC<PackageCompareGridProps> = ({
 
                 {pkg.cons.length > 0 && (
                   <div>
-                    <p className="font-semibold text-terracotta-700">Cần lưu ý</p>
+                    <p className="font-semibold text-terracotta-700">{t("Cần lưu ý", "Notes")}</p>
                     <ul className="mt-1.5 space-y-1 text-ink-600">
                       {pkg.cons.slice(0, 2).map((con, i) => (
                         <li key={i} className="flex items-start gap-1.5">
@@ -234,11 +247,15 @@ export const PackageCompareGrid: React.FC<PackageCompareGridProps> = ({
               <button
                 type="button"
                 disabled={disabled}
-                aria-label={`Chọn ${pkg.tier_label}`}
+                aria-label={`${t("Chọn", "Select")} ${pkg.tier_label}`}
                 onClick={() => onSelectPackage(pkg.tier)}
                 className={`mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${meta.buttonClass}`}
               >
-                <span>{isSelected ? "Đang xem gói này" : "Chọn gói này"}</span>
+                <span>
+                  {isSelected
+                    ? t("Đang xem gói này", "Currently viewing")
+                    : t("Chọn gói này", "Choose this package")}
+                </span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
             </article>
