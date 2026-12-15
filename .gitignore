@@ -218,3 +218,17 @@ __marimo__/
 .streamlit/secrets.toml
 
 data/sessions.db
+ai_service/data/sessions.db
+ai_service/.env
+server/.env
+client/.env
+node_modules/
+server/node_modules/
+server/dist/
+client/node_modules/
+client/dist/
+
+client/playwright-report/
+client/test-results/
+.agents/
+NOTE.md

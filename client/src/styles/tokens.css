@@ -1,0 +1,49 @@
+/* ==========================================================================
+   TripMate Vietnam — Three-Layer Design Tokens (Primitive -> Semantic -> Component)
+   ========================================================================== */
+
+:root {
+  /* 1. Primitive Tokens */
+  --primitive-cream-50: #faf8f5;
+  --primitive-cream-100: #f3efe8;
+  --primitive-cream-200: #e6dfd3;
+  --primitive-cream-300: #d5cbb9;
+  --primitive-white: #ffffff;
+
+  --primitive-forest-100: #e8f0ec;
+  --primitive-forest-700: #2d6a4f;
+  --primitive-forest-800: #23533f;
+  --primitive-forest-900: #1b4332;
+  --primitive-forest-950: #112b20;
+
+  --primitive-amber-100: #fef3c7;
+  --primitive-amber-600: #d97706;
+  --primitive-amber-700: #b45309;
+
+  --primitive-ink-900: #1c1917;
+  --primitive-ink-600: #57534e;
+  --primitive-ink-400: #8c857d;
+
+  /* 2. Semantic Tokens */
+  --bg-canvas: var(--primitive-cream-50);
+  --bg-subtle: var(--primitive-cream-100);
+  --bg-surface: var(--primitive-white);
+  --text-primary: var(--primitive-ink-900);
+  --text-secondary: var(--primitive-ink-600);
+  --text-muted: var(--primitive-ink-400);
+  --brand-primary: var(--primitive-forest-900);
+  --brand-primary-hover: var(--primitive-forest-800);
+  --brand-accent: var(--primitive-amber-600);
+  --brand-accent-hover: var(--primitive-amber-700);
+  --border-subtle: var(--primitive-cream-200);
+  --border-strong: var(--primitive-cream-300);
+
+  /* 3. Component Tokens */
+  --btn-primary-bg: var(--brand-primary);
+  --btn-primary-fg: var(--primitive-cream-50);
+  --btn-accent-bg: var(--brand-accent);
+  --btn-accent-fg: var(--primitive-white);
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-subtle);
+  --card-radius: 16px;
+}
