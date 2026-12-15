@@ -11,6 +11,7 @@ from src.tools.destinations import (
     INTEREST_SYNONYMS,
     ORIGIN_ALIASES,
     ORIGIN_COORDS,
+    load_destinations,
     normalize_vi,
     resolve_origin,
 )
@@ -80,33 +81,31 @@ def _extract_origin_locally(text: str, expecting_origin: bool = False) -> Option
     if not norm:
         return None
 
-    # 1. Tìm trực tiếp theo bảng tỉnh/thành phố VN (ưu tiên alias dài nhất trước)
     sorted_aliases = sorted(ORIGIN_ALIASES.keys(), key=len, reverse=True)
-    has_origin_cue = expecting_origin or any(
-        cue in norm
-        for cue in [
-            "o ", "tu ", "xuat phat", "khoi hanh", "diem di", "diem xuat phat",
-            "di tu", "song o", "minh o", "tui o", "em o", "toi o",
-        ]
-    )
 
-    if has_origin_cue:
+    # 1. Chỉ bắt địa danh ĐỨNG NGAY SAU giới từ chỉ điểm xuất phát (tránh lỗi "giờ" chứa "o " bắt nhầm điểm đến!)
+    origin_prefix = r"(?:diem\s+xuat\s+phat(?:\s+la)?|xuat\s+phat(?:\s+tu|\s+o)?|khoi\s+hanh(?:\s+tu|\s+o)?|di\s+tu|\btu|\bsong\s+o|\bminh\s+o|\btui\s+o|\btoi\s+o|\bem\s+o|\bdeparting\s+from|\bfrom)"
+    for alias in sorted_aliases:
+        if re.search(rf"{origin_prefix}\s+{re.escape(alias)}\b", norm):
+            return ORIGIN_COORDS[ORIGIN_ALIASES[alias]]["name"]
+
+    # Khi hệ thống đang hỏi riêng điểm xuất phát và user chỉ trả lời ngắn tên tỉnh/thành
+    if expecting_origin:
         for alias in sorted_aliases:
             if re.search(rf"\b{re.escape(alias)}\b", norm):
                 return ORIGIN_COORDS[ORIGIN_ALIASES[alias]]["name"]
 
-    # 2. Bắt mẫu câu tường minh: "ở <X>", "từ <X>", "xuất phát từ <X>", "<X> là điểm xuất phát"
+    # 2. Bắt mẫu câu tường minh cho tỉnh/thành ngoài bảng alias
     patterns = [
         r"(?:diem\s+)?xuat\s+phat\s+(?:la\s+|tu\s+|o\s+)?([a-z0-9\s]{2,28}?)(?:$|,| va | de | di | muon | ngan | khoang )",
         r"([a-z0-9\s]{2,28}?)\s+la\s+(?:diem\s+)?xuat\s+phat",
-        r"(?:tui|toi|minh|em|nhom|tu\s+minh|bon\s+minh)\s+o\s+([a-z0-9\s]{2,28}?)(?:$|,| va | muon | di | ngan )",
+        r"\b(?:tui|toi|minh|em|nhom|tu\s+minh|bon\s+minh)\s+o\s+([a-z0-9\s]{2,28}?)(?:$|,| va | muon | di | ngan )",
         r"\bdi\s+tu\s+([a-z0-9\s]{2,28}?)(?:$|,| va | den | ra | vao | len | xuong | cho | ngan | khoang )",
     ]
     for pat in patterns:
         m = re.search(pat, norm)
         if m:
             candidate = m.group(1).strip()
-            # Loại bỏ các từ rác không phải địa danh
             if candidate and candidate not in {"cho tui o", "cho minh o", "day", "nha", "do"}:
                 for alias in sorted_aliases:
                     if alias in candidate:
@@ -115,6 +114,36 @@ def _extract_origin_locally(text: str, expecting_origin: bool = False) -> Option
                     return candidate.title()
 
     return None
+
+
+def _detect_mentioned_destination(text: str, origin: Optional[str] = None) -> Optional[str]:
+    """Nhận diện chắc chắn địa danh trong 65 điểm đến (VD: 'mũi né' -> 'Phan Thiết - Mũi Né')."""
+    raw = re.sub(r"\s*\(Hồ sơ mặc định:.*?\)\s*$", "", text, flags=re.IGNORECASE).strip()
+    norm = normalize_vi(raw)
+    if not norm:
+        return None
+    origin_norm = normalize_vi(origin or "")
+
+    candidates: list[tuple[int, str]] = []
+    for dest in load_destinations():
+        name = str(dest.get("name", ""))
+        name_norm = normalize_vi(name)
+        parts = [name_norm]
+        for piece in re.split(r"[-–—/()&]+", name):
+            p = normalize_vi(piece).strip()
+            if len(p) >= 4 and p not in parts:
+                parts.append(p)
+        for p in parts:
+            if not p or (origin_norm and (p == origin_norm or p in origin_norm)):
+                continue
+            if re.search(rf"\b{re.escape(p)}\b", norm):
+                candidates.append((len(p), name))
+                break
+
+    if not candidates:
+        return None
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    return candidates[0][1]
 
 
 def _heuristic_extract(text: str, state: Optional[TripState] = None) -> dict[str, Any]:
@@ -127,6 +156,12 @@ def _heuristic_extract(text: str, state: Optional[TripState] = None) -> dict[str
     found_origin = _extract_origin_locally(text, expecting_origin=expecting_origin)
     if found_origin:
         out["origin"] = found_origin
+
+    # Điểm đến được nhắc tên trực tiếp (bỏ qua nếu trùng điểm xuất phát)
+    effective_origin = found_origin or (state.requirements.origin if state else None)
+    found_dest = _detect_mentioned_destination(text, origin=effective_origin)
+    if found_dest:
+        out["preferred_destination"] = found_dest
 
     # Sở thích (interests)
     found_interests: list[str] = []
@@ -296,12 +331,25 @@ def orchestrator_agent(state: TripState) -> TripState:
     # Nhận diện yêu cầu tạo lại / cập nhật 3 gói (ưu tiên trước ask_question!)
     norm_msg = normalize_vi(user_msg)
     regen_cues = (
-        "cho tui lai", "cho minh lai", "tao lai", "cap nhat lai", "de xuat lai",
-        "thay 1 cai", "thay mot cai", "co cai bang", "de tui can nhac", "de can nhac",
-        "doi sang di", "chuyen sang di",
+        "cho tui lai", "cho minh lai", "tao lai", "cap nhat lai", "cap nhat thong tin",
+        "de xuat lai", "thay 1 cai", "thay mot cai", "co cai bang", "de tui can nhac",
+        "de can nhac", "doi sang di", "chuyen sang di", "thoi gio tui muon di",
+        "thoi di ", "doi qua ", "chuyen qua ", "update trip details", "recalculate",
     )
-    if state.stage == "awaiting_package_choice" and any(r in norm_msg for r in regen_cues):
+    if state.stage in ("awaiting_package_choice", "itinerary_ready") and any(r in norm_msg for r in regen_cues):
         intent = "restart_search"
+
+    # Nếu đang xem gói/lịch trình mà user đổi sang điểm đến khác -> tạo lại 3 gói cho điểm đến mới
+    new_dest_raw = extracted.get("preferred_destination")
+    if state.stage in ("awaiting_package_choice", "itinerary_ready") and new_dest_raw:
+        new_dest_norm = normalize_vi(str(new_dest_raw))
+        current_dest_norm = normalize_vi(
+            (state.selected_package.destination_name if state.selected_package else "")
+            or (state.requirements.preferred_destination or "")
+        )
+        origin_norm = normalize_vi(state.requirements.origin or "")
+        if new_dest_norm and new_dest_norm != origin_norm and current_dest_norm and new_dest_norm not in current_dest_norm and current_dest_norm not in new_dest_norm:
+            intent = "restart_search"
 
     # Nhận diện câu hỏi tư vấn / thắc mắc khi đã có 3 gói (tránh tự động vẽ lại 3 thẻ giống hệt nhau!)
     question_cues = (
@@ -333,9 +381,22 @@ def orchestrator_agent(state: TripState) -> TripState:
 
     # UpdateTripStateSkill: merge có chọn lọc vào TripRequirements
     req = state.requirements
+    had_origin_before = bool(req.origin)
     if extracted.get("origin"):
-        req.origin = str(extracted["origin"]).strip()
-        req.origin_key = resolve_origin(req.origin)["hub"]
+        ext_origin = str(extracted["origin"]).strip()
+        ext_dest = str(extracted.get("preferred_destination") or "").strip()
+        same_as_ext_dest = bool(ext_dest and normalize_vi(ext_origin) == normalize_vi(ext_dest))
+        is_explicit_origin_change = bool(
+            re.search(
+                r"\b(?:xuat phat|khoi hanh|di tu|doi diem xuat phat|depart|departing from|starting from)\b",
+                norm_msg,
+            )
+        )
+        if not same_as_ext_dest and (not had_origin_before or is_explicit_origin_change):
+            req.origin = ext_origin
+            req.origin_key = resolve_origin(req.origin)["hub"]
+            if req.preferred_destination and normalize_vi(req.preferred_destination) == normalize_vi(req.origin):
+                req.preferred_destination = None
     if extracted.get("duration_days"):
         try:
             days = int(extracted["duration_days"])
@@ -344,12 +405,16 @@ def orchestrator_agent(state: TripState) -> TripState:
         except (TypeError, ValueError):
             pass
     if extracted.get("budget_vnd"):
-        try:
-            budget = int(extracted["budget_vnd"])
-            if budget >= 300_000:
-                req.budget_vnd = budget
-        except (TypeError, ValueError):
-            pass
+        is_explicit_budget = any(
+            k in norm_msg for k in ("ngan sach", "tong tien", "budget", "toi da", "tam gia")
+        )
+        if intent != "modify_itinerary" or is_explicit_budget:
+            try:
+                budget = int(extracted["budget_vnd"])
+                if budget >= 300_000:
+                    req.budget_vnd = budget
+            except (TypeError, ValueError):
+                pass
     if extracted.get("travelers"):
         try:
             t = int(extracted["travelers"])

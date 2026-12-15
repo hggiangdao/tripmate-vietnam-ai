@@ -5,15 +5,18 @@ import {
   ArrowUp,
   BookmarkCheck,
   CalendarDays,
+  Check,
   ChevronDown,
   ChevronUp,
   Compass,
   Loader2,
   MapPin,
+  Pencil,
   RotateCcw,
   UserCheck,
   Users,
   Wallet,
+  X,
 } from "lucide-react";
 import { aiApi, destinationsApi, tripsApi } from "../api/endpoints";
 import {
@@ -114,6 +117,52 @@ export const PlannerPage: React.FC = () => {
   const [progressIdx, setProgressIdx] = useState(0);
   const [showPackagesWhileReady, setShowPackagesWhileReady] = useState(false);
   const [catalogById, setCatalogById] = useState<Record<string, DestinationDTO>>({});
+  const [editingStrip, setEditingStrip] = useState(false);
+  const [draftOrigin, setDraftOrigin] = useState("");
+  const [draftDays, setDraftDays] = useState<number>(3);
+  const [draftBudgetM, setDraftBudgetM] = useState<string>("8");
+  const [draftTravelers, setDraftTravelers] = useState<number>(2);
+
+  const openStripEditor = () => {
+    setDraftOrigin(requirements.origin ?? "");
+    setDraftDays(requirements.duration_days ?? 3);
+    setDraftBudgetM(
+      requirements.budget_vnd
+        ? String(Math.round((requirements.budget_vnd / 1_000_000) * 10) / 10)
+        : "8"
+    );
+    setDraftTravelers(requirements.travelers ?? 2);
+    setEditingStrip(true);
+  };
+
+  const handleApplyStrip = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (sending) return;
+    const originVal = draftOrigin.trim();
+    const daysVal = Math.max(1, Math.min(14, Math.round(draftDays || 2)));
+    const budgetVal = parseFloat(draftBudgetM.replace(",", "."));
+    const travelersVal = Math.max(1, Math.min(20, Math.round(draftTravelers || 2)));
+
+    const partsVi: string[] = [];
+    const partsEn: string[] = [];
+    if (originVal) {
+      partsVi.push(`xuất phát từ ${originVal}`);
+      partsEn.push(`departing from ${originVal}`);
+    }
+    partsVi.push(`đi ${daysVal} ngày`);
+    partsEn.push(`${daysVal} days`);
+    partsVi.push(`${travelersVal} người`);
+    partsEn.push(`${travelersVal} travelers`);
+    if (Number.isFinite(budgetVal) && budgetVal >= 0.5) {
+      partsVi.push(`ngân sách ${budgetVal} triệu`);
+      partsEn.push(`budget ${budgetVal} million VND`);
+    }
+    const prompt = isEn
+      ? `Update trip details: ${partsEn.join(", ")}. Please recalculate.`
+      : `Cập nhật lại thông tin chuyến đi: ${partsVi.join(", ")}.`;
+    setEditingStrip(false);
+    void sendMessage(prompt);
+  };
 
   useEffect(() => {
     let active = true;
@@ -662,60 +711,184 @@ export const PlannerPage: React.FC = () => {
 
           {/* RIGHT COLUMN: Visual Workspace over Misty Backdrop */}
           <main className="min-w-0 flex-1 space-y-5 pb-12">
-            {/* Frosted-Glass Extracted Requirements Strip */}
+            {/* Sticky Frosted-Glass Extracted Requirements Strip */}
             <div
               style={{
-                backgroundColor: "rgba(12, 29, 22, 0.44)",
-                backdropFilter: "blur(16px)",
-                WebkitBackdropFilter: "blur(16px)",
-                border: "1px solid rgba(255, 255, 255, 0.16)",
+                backgroundColor: "rgba(12, 29, 22, 0.72)",
+                backdropFilter: "blur(18px)",
+                WebkitBackdropFilter: "blur(18px)",
+                border: "1px solid rgba(255, 255, 255, 0.20)",
               }}
-              className="rounded-2xl px-4 py-3.5 text-white"
+              className="sticky top-[76px] z-20 rounded-2xl px-4 py-3.5 text-white shadow-editorial-lg"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DFD9CE]">
-                  Thông tin chuyến đi hiện tại
+                  {t("Thông tin chuyến đi hiện tại", "Current trip details")}
                 </span>
-                <span className="text-xs font-semibold text-white">
-                  {stage === "collecting_info"
-                    ? "Bước 1 / 3 • Thu thập nhu cầu"
-                    : stage === "awaiting_package_choice"
-                    ? "Bước 2 / 3 • Chọn 1 trong 3 gói"
-                    : "Bước 3 / 3 • Lịch trình sẵn sàng"}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-semibold text-white">
+                    {stage === "collecting_info"
+                      ? t("Bước 1 / 3 • Thu thập nhu cầu", "Step 1 / 3 • Gathering details")
+                      : stage === "awaiting_package_choice"
+                      ? t("Bước 2 / 3 • Chọn 1 trong 3 gói", "Step 2 / 3 • Choose 1 of 3 packages")
+                      : t("Bước 3 / 3 • Lịch trình sẵn sàng", "Step 3 / 3 • Itinerary ready")}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={sending}
+                    onClick={() => (editingStrip ? setEditingStrip(false) : openStripEditor())}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-50"
+                  >
+                    {editingStrip ? (
+                      <>
+                        <X className="h-3 w-3" />
+                        {t("Đóng", "Close")}
+                      </>
+                    ) : (
+                      <>
+                        <Pencil className="h-3 w-3" />
+                        {t("Sửa", "Edit")}
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#EFECE6]">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-white/75" />
-                  Xuất phát: <strong className="text-white">{requirements.origin ?? "Chưa rõ"}</strong>
-                </span>
-                {requirements.preferred_destination && (
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-                    <Compass className="h-3.5 w-3.5 text-terracotta-100" />
-                    {requirements.preferred_destination}
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays className="h-3.5 w-3.5 text-white/75" />
-                  {requirements.duration_days
-                    ? `${requirements.duration_days} ngày ${Math.max(
-                        1,
-                        requirements.duration_days - 1
-                      )} đêm`
-                    : "Chưa rõ số ngày"}
-                </span>
-                <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <Wallet className="h-3.5 w-3.5 text-white/75" />
-                  {requirements.budget_vnd
-                    ? formatVNDShort(requirements.budget_vnd)
-                    : "Chưa rõ ngân sách"}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Users className="h-3.5 w-3.5 text-white/75" />
-                  {requirements.travelers ?? 2} người
-                </span>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-[#EFECE6]">
+                <button
+                  type="button"
+                  disabled={sending}
+                  onClick={openStripEditor}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 transition hover:bg-white/20"
+                  title={t("Bấm để đổi điểm xuất phát", "Click to change departure")}
+                >
+                  <MapPin className="h-3.5 w-3.5 text-white/80" />
+                  <span>{t("Xuất phát:", "From:")}</span>
+                  <strong className="text-white">
+                    {requirements.origin ?? t("Chưa rõ", "Not set")}
+                  </strong>
+                </button>
+                {requirements.preferred_destination &&
+                  requirements.preferred_destination.trim().toLowerCase() !==
+                    (requirements.origin ?? "").trim().toLowerCase() && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-terracotta-500/25 px-3 py-1 font-semibold text-white">
+                      <Compass className="h-3.5 w-3.5 text-terracotta-100" />
+                      {t("Điểm đến:", "To:")} {requirements.preferred_destination}
+                    </span>
+                  )}
+                <button
+                  type="button"
+                  disabled={sending}
+                  onClick={openStripEditor}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 transition hover:bg-white/20"
+                  title={t("Bấm để đổi số ngày", "Click to change duration")}
+                >
+                  <CalendarDays className="h-3.5 w-3.5 text-white/80" />
+                  <strong className="text-white">
+                    {requirements.duration_days
+                      ? isEn
+                        ? `${requirements.duration_days} days ${Math.max(1, requirements.duration_days - 1)} nights`
+                        : `${requirements.duration_days} ngày ${Math.max(1, requirements.duration_days - 1)} đêm`
+                      : t("Chưa rõ số ngày", "Duration")}
+                  </strong>
+                </button>
+                <button
+                  type="button"
+                  disabled={sending}
+                  onClick={openStripEditor}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 tabular-nums transition hover:bg-white/20"
+                  title={t("Bấm để đổi ngân sách", "Click to change budget")}
+                >
+                  <Wallet className="h-3.5 w-3.5 text-white/80" />
+                  <strong className="text-white">
+                    {requirements.budget_vnd
+                      ? formatVNDShort(requirements.budget_vnd)
+                      : t("Chưa rõ ngân sách", "Budget")}
+                  </strong>
+                </button>
+                <button
+                  type="button"
+                  disabled={sending}
+                  onClick={openStripEditor}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 transition hover:bg-white/20"
+                  title={t("Bấm để đổi số người", "Click to change travelers")}
+                >
+                  <Users className="h-3.5 w-3.5 text-white/80" />
+                  <strong className="text-white">
+                    {requirements.travelers ?? 2} {t("người", "pax")}
+                  </strong>
+                </button>
               </div>
+
+              {editingStrip && (
+                <form
+                  onSubmit={handleApplyStrip}
+                  className="mt-3.5 grid grid-cols-1 gap-2.5 border-t border-white/15 pt-3.5 sm:grid-cols-2 lg:grid-cols-5"
+                >
+                  <div>
+                    <label className="block text-[11px] text-[#DFD9CE]">
+                      {t("Điểm xuất phát", "Departure city")}
+                    </label>
+                    <input
+                      type="text"
+                      value={draftOrigin}
+                      onChange={(e) => setDraftOrigin(e.target.value)}
+                      placeholder="TP.HCM, Hà Nội..."
+                      className="mt-1 w-full rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-[#DFD9CE]">
+                      {t("Số ngày", "Days")}
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={14}
+                      value={draftDays}
+                      onChange={(e) => setDraftDays(Number(e.target.value) || 2)}
+                      className="mt-1 w-full rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white focus:border-white/50 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-[#DFD9CE]">
+                      {t("Ngân sách (triệu)", "Budget (M VND)")}
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={200}
+                      step={0.5}
+                      value={draftBudgetM}
+                      onChange={(e) => setDraftBudgetM(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white focus:border-white/50 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-[#DFD9CE]">
+                      {t("Số người", "Travelers")}
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={20}
+                      value={draftTravelers}
+                      onChange={(e) => setDraftTravelers(Number(e.target.value) || 2)}
+                      className="mt-1 w-full rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white focus:border-white/50 focus:outline-none"
+                    />
+                  </div>
+                  <div className="flex items-end">
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-cream-50 px-3 py-2 text-xs font-semibold text-forest-950 transition hover:bg-white disabled:opacity-50"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      {t("Cập nhật", "Apply")}
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
 
             {/* Filtered-out weather warning */}
